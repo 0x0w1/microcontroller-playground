@@ -1,7 +1,7 @@
 # 저장소 규칙
 
 - 사용자가 다르게 요청하지 않으면 저장소 문서와 사용자-facing 설명은 한국어로 작성한다.
-- 개발 작업은 `develop` 브랜치를 기준으로 시작한다. 작업 종류에 따라 `feature/...`, `fix/...`, `chore/...` 브랜치를 만들고, 작업 후 기본적으로 `develop`에 merge/sync 한다.
+- 개발 작업은 `develop` 브랜치를 기준으로 시작한다. 작업 종류에 따라 `feature/...`, `fix/...`, `chore/...` 브랜치를 만들고, 작업 후 GitHub PR을 통해 `develop`에 merge/sync 한다.
 - 작업 브랜치 커밋 메시지는 브랜치 종류에 맞춰 자동 작성한다. `feature/...`는 `feat: `, `fix/...`는 `fix: `, `chore/...`는 `chore: `로 시작해야 한다.
 - 릴리즈는 `develop`에서 `release/vX.Y.Z` 브랜치를 만들고, 이 브랜치에서 `main`으로 PR을 생성해 conflict가 없으면 merge 한 뒤 `main`에 태그를 생성한다. 사용자가 릴리즈 버전이나 `major`/`minor`/`patch`를 지정하지 않으면 `patch` 릴리즈로 해석한다.
 - 이 저장소에서 MicroPython, CircuitPython, Circuit Playground Express, 임베디드 게임, 장난감, 센서 로깅, IoT 실험, 하드웨어 예제 작업을 할 때는 `$micropython-playground`를 사용한다.

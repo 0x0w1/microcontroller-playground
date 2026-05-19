@@ -8,7 +8,7 @@ description: 이 저장소에서 MicroPython 또는 CircuitPython 프로젝트�
 ## 기본 워크플로
 
 1. 코드를 작성하기 전에 대상 보드, 런타임, 주변 장치, 배포 방식을 식별한다.
-2. 개발 작업은 `develop`에서 `feature/...`, `fix/...`, `chore/...` 브랜치를 만들어 수행하고, 완료 후 기본적으로 `develop`에 merge/sync 한다.
+2. 개발 작업은 `develop`에서 `feature/...`, `fix/...`, `chore/...` 브랜치를 만들어 수행하고, 완료 후 GitHub PR을 통해 `develop`에 merge/sync 한다.
 3. 작업 브랜치 커밋 메시지는 브랜치 종류에 맞춰 자동 작성한다. `feature/...`는 `feat: `, `fix/...`는 `fix: `, `chore/...`는 `chore: `로 시작한다.
 4. 사용자가 다른 런타임을 명시하지 않으면 Circuit Playground Express는 CircuitPython 우선 보드로 다룬다.
 5. 정확성에 영향을 주는 하드웨어 가정은 결과물에 명확히 적는다. 예: 핀, 센서, 라이브러리, 저장 공간, 전원, 연결 방식, 필요한 파일.

@@ -1,11 +1,11 @@
 ---
 name: release
-description: git과 GitHub CLI로 릴리즈 버전을 결정하고 develop에서 main으로 PR을 생성/머지한 뒤 버전 태그를 생성해 push해야 할 때 사용한다. 사용자가 release, 버전 태그, vX.Y.Z, major/minor/patch 릴리즈를 요청할 때 사용한다.
+description: git과 GitHub CLI로 릴리즈 버전을 결정하고 develop에서 release/vX.Y.Z 브랜치를 만든 뒤 main으로 PR을 생성/머지하고 버전 태그를 생성해 push해야 할 때 사용한다. 사용자가 release, 버전 태그, vX.Y.Z, major/minor/patch 릴리즈를 요청할 때 사용한다.
 ---
 
 # 릴리즈 태그
 
-버전 태그를 생성하고 GitHub PR 흐름으로 릴리즈하는 스킬이다.
+`develop`에서 `release/vX.Y.Z` 브랜치를 만들고, 이 브랜치를 `main`으로 머지하는 PR 흐름으로 릴리즈하는 스킬이다.
 
 ## 절차
 
@@ -60,7 +60,7 @@ gh label list
 - `minor`: 최신 버전에서 minor 증가. 예: `v0.1.2` -> `v0.2.0`
 - `patch`: 최신 버전에서 patch 증가. 예: `v0.1.2` -> `v0.1.3`
 - `vX.Y.Z` 또는 `X.Y.Z`: 해당 버전을 그대로 사용하고 `v` 접두사를 자동 추가한다.
-- 인자 없음: patch를 자동 증가한다.
+- 인자 없음 또는 특별한 버전 지시 없음: `patch`를 자동 증가한다.
 
 최신 태그가 없으면 `v0.1.0`으로 시작한다.
 
@@ -80,18 +80,27 @@ gh label list
 - minor가 증가했으면 `minor`
 - patch가 증가했으면 `patch`
 
-### 5. develop -> main PR 생성 및 머지
+### 5. release 브랜치 생성
 
-develop 브랜치의 최신 내용을 main에 반영하기 위해 PR을 생성한다.
+릴리즈는 `develop`의 현재 내용을 복사한 `release/vA.B.C` 브랜치에서 진행한다.
 
 ```bash
 git checkout develop
 git pull origin develop
-gh pr create --base main --head develop --title "release/vA.B.C" --body "## Release vA.B.C" --label "<version-type>"
+git checkout -b release/vA.B.C
+git push -u origin release/vA.B.C
+```
+
+### 6. release -> main PR 생성 및 머지
+
+`release/vA.B.C` 브랜치에서 `main`으로 PR을 생성한다. conflict가 없으면 merge 한다. conflict가 있으면 중단하고 충돌 파일과 다음 조치가 필요함을 사용자에게 보고한다.
+
+```bash
+gh pr create --base main --head release/vA.B.C --title "release/vA.B.C" --body "## Release vA.B.C" --label "<version-type>"
 gh pr merge --merge
 ```
 
-### 6. 로컬 동기화 및 태그 생성
+### 7. 로컬 동기화 및 태그 생성
 
 ```bash
 git checkout main
@@ -100,7 +109,7 @@ git tag vA.B.C
 git push origin vA.B.C
 ```
 
-### 7. 완료
+### 8. 완료
 
 결과를 사용자에게 보여준다.
 

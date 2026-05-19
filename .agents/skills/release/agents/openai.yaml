@@ -1,4 +1,4 @@
 interface:
   display_name: "릴리즈 태그"
-  short_description: "git/gh 릴리즈 PR 생성과 버전 태그"
+  short_description: "release 브랜치 PR 생성과 버전 태그"
   default_prompt: "$release를 사용해서 patch 릴리즈를 만들고 태그를 푸시해줘."

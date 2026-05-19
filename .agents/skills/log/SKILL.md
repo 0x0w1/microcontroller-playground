@@ -1,6 +1,6 @@
 ---
 name: log
-description: Wiki 변경 이력을 감지해 적절한 wiki/**/log.md에 기록하고 git add/commit까지 수행해야 할 때 사용한다. 사용자가 wiki 변경 로그 작성, log.md 업데이트, 최근 커밋 또는 스테이징된 wiki 변경 기록을 요청할 때 사용한다.
+description: Wiki 변경 이력을 감지해 적절한 wiki/**/log.md에 기록하고 develop 기준 chore 브랜치에서 git add/commit/merge까지 수행해야 할 때 사용한다. 사용자가 wiki 변경 로그 작성, log.md 업데이트, 최근 커밋 또는 스테이징된 wiki 변경 기록을 요청할 때 사용한다.
 ---
 
 # Wiki 변경 로그
@@ -62,13 +62,20 @@ action 유형:
 - 수정: 어떤 내용이 변경되었는지 기술한다.
 - 삭제: 삭제 사유를 기술한다.
 
-### 5. 커밋
+### 5. 커밋 및 develop sync
 
-사용자가 커밋까지 요청했거나 문맥상 자동 커밋이 이 스킬의 목적이면 다음을 수행한다. 커밋 전에는 `git status`로 의도하지 않은 파일이 섞이지 않았는지 확인한다.
+사용자가 커밋까지 요청했거나 문맥상 자동 커밋이 이 스킬의 목적이면 `develop`에서 `chore/...` 브랜치를 만들어 수행한다. 커밋 메시지는 `chore: `로 시작한다. 커밋 전에는 `git status`로 의도하지 않은 파일이 섞이지 않았는지 확인한다.
 
 ```bash
+git checkout develop
+git pull origin develop
+git checkout -b chore/wiki-log-update
 git add wiki/**/log.md
 git commit -m "chore: wiki 변경 로그 업데이트"
+git checkout develop
+git merge --no-ff chore/wiki-log-update
+git push origin develop
+git branch -d chore/wiki-log-update
 ```
 
 ### 6. 완료

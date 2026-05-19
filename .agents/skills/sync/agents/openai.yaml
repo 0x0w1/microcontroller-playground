@@ -1,4 +1,4 @@
 interface:
   display_name: "Raw-Wiki 동기화"
-  short_description: "raw/wiki 문서 동기화와 git PR 흐름"
-  default_prompt: "$sync를 사용해서 draft raw 파일을 wiki 문서로 동기화하고 PR까지 만들어줘."
+  short_description: "raw/wiki 문서 동기화와 develop sync"
+  default_prompt: "$sync를 사용해서 draft raw 파일을 wiki 문서로 동기화하고 develop에 반영해줘."

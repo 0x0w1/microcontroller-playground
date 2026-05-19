@@ -1,6 +1,6 @@
 ---
 name: sync
-description: raw/ 데이터 변경을 분석해 wiki/ 문서를 생성 또는 업데이트하고, 관련 log.md 갱신 후 develop 기준 chore 브랜치에서 커밋/머지 흐름까지 수행해야 할 때 사용한다. 사용자가 raw 데이터 동기화, wiki 자동 생성, raw-to-wiki sync를 요청할 때 사용한다.
+description: raw/ 데이터 변경을 분석해 wiki/ 문서를 생성 또는 업데이트하고, 관련 log.md 갱신 후 develop 기준 chore 브랜치에서 커밋하고 GitHub PR로 develop에 머지해야 할 때 사용한다. 사용자가 raw 데이터 동기화, wiki 자동 생성, raw-to-wiki sync를 요청할 때 사용한다.
 ---
 
 # Raw -> Wiki 동기화
@@ -76,7 +76,7 @@ Raw -> Wiki 동기화 분석
 
 ### 7. 커밋 및 develop sync
 
-develop에서 `chore/...` 작업 브랜치를 생성하고, 커밋 메시지는 `chore: `로 시작한다. 작업 후 기본적으로 develop에 merge/sync 한다.
+develop에서 `chore/...` 작업 브랜치를 생성하고, 커밋 메시지는 `chore: `로 시작한다. 작업 후 GitHub PR을 통해 develop에 merge/sync 한다.
 
 커밋 대상은 raw/wiki뿐 아니라 리포 전체 변경사항을 포함한다. 다음 경로의 추가/수정/삭제를 모두 스테이징한다. `.gitignore`에 등록된 파일은 자동 제외된다.
 
@@ -96,10 +96,9 @@ git checkout -b chore/<주제>-wiki-sync
 git add -A
 git status
 git commit -m "chore: <주제> raw 데이터 및 wiki 문서 동기화"
-git checkout develop
-git merge --no-ff chore/<주제>-wiki-sync
-git push origin develop
-git branch -d chore/<주제>-wiki-sync
+git push -u origin chore/<주제>-wiki-sync
+gh pr create --base develop --head chore/<주제>-wiki-sync --title "chore: <주제> raw/wiki sync" --body "## Summary\n- <요약>" --label chore
+gh pr merge --merge --delete-branch
 git checkout develop
 git pull origin develop
 ```

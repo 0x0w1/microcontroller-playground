@@ -1,0 +1,54 @@
+---
+name: micropython-playground
+description: 이 저장소에서 MicroPython 또는 CircuitPython 프로젝트를 설계, 구현, 수정, 리뷰, 문서화할 때 사용한다. 특히 Circuit Playground Express 프로젝트, 임베디드 게임, 장난감, 센서 데이터 로깅, IoT 실험, 교육용 예제, 보드 초기 bring-up, 하드웨어 상호작용 코드에 사용한다. Codex가 보드 프로젝트를 설계하거나, main.py/code.py를 작성하거나, MicroPython과 CircuitPython API 중 선택하거나, 테스트 가능한 로직과 하드웨어 코드를 분리하거나, 마이크로컨트롤러 제약을 고려해야 할 때 사용한다.
+---
+
+# MicroPython 플레이그라운드
+
+## 기본 워크플로
+
+1. 코드를 작성하기 전에 대상 보드, 런타임, 주변 장치, 배포 방식을 식별한다.
+2. 사용자가 다른 런타임을 명시하지 않으면 Circuit Playground Express는 CircuitPython 우선 보드로 다룬다.
+3. 정확성에 영향을 주는 하드웨어 가정은 결과물에 명확히 적는다. 예: 핀, 센서, 라이브러리, 저장 공간, 전원, 연결 방식, 필요한 파일.
+4. 보드 코드는 작고, 상태가 명확하며, 예측 가능하게 유지한다. 명시적인 루프, 단순한 상태 머신, 짧은 헬퍼 함수를 선호한다.
+5. 가능한 경우 순수 로직과 하드웨어 접근을 분리해 게임 규칙, 센서 변환, 데이터 포맷팅을 호스트에서 리뷰하거나 테스트할 수 있게 한다.
+6. 대상 보드가 명확히 지원하지 않는 한 CPython 전용 패키지, OS 가정, 스레드, 큰 메모리 할당, 동적 import, 과한 추상화를 피한다.
+7. 사용자가 연결된 장치와 원하는 작업을 확인하지 않은 상태에서는 펌웨어 플래시, 마운트된 보드로 파일 복사, 시리얼 연결을 수행하지 않는다.
+
+## 런타임 선택
+
+- Circuit Playground Express와 Circuit Playground Bluefruit 작업은 기본적으로 CircuitPython을 사용한다.
+- Raspberry Pi Pico/Pico W, ESP32, STM32처럼 사용자가 MicroPython 펌웨어를 선택한 보드는 MicroPython을 사용한다.
+- Circuit Playground Express와 함께 BLE 또는 Wi-Fi 요구가 나오면 Express에는 내장 BLE/Wi-Fi가 없음을 알리고 가능한 대안을 제안한다. 예: BLE는 Circuit Playground Bluefruit, Wi-Fi는 네트워크 지원 보드, 또는 USB serial, IR, 호스트 브리지.
+- 코드를 포팅할 때는 `machine`과 CircuitPython 라이브러리가 서로 호환된다고 가정하지 말고 API를 의도적으로 변환한다.
+
+## 프로젝트 구조
+
+저장소에 더 강한 관례가 없으면 새 보드 프로젝트는 이 기본 구조를 사용한다.
+
+```text
+projects/<project-name>/
+├── README.md
+├── code.py or main.py
+├── lib/              # 프로젝트 로컬 라이브러리가 필요할 때만 사용
+└── tests/            # 순수 로직의 호스트 테스트가 유용할 때 사용
+```
+
+CircuitPython에서는 `code.py`를 우선한다. MicroPython에서는 `main.py`를 우선하고, `boot.py`는 메인 프로그램보다 먼저 실행되어야 하는 부팅 단계 설정이 정말 필요할 때만 사용한다.
+
+## 코드 규칙
+
+- 반응성이 필요한 루프에서는 긴 blocking sleep 대신 monotonic time 확인을 사용한다.
+- 버튼, 터치 패드, 노이즈가 있는 센서 입력에는 디바운스를 고려한다.
+- 메모리 사용을 제한한다. 끝없이 커지는 로그, 큰 리스트, 재귀 코드, 빠른 루프 안의 반복 할당을 피한다.
+- 유용한 경우 NeoPixel 상태 색상이나 시리얼 메시지처럼 실패 상태를 보드에서 확인할 수 있게 만든다.
+- 핀, 타이밍, 임계값, 색상, 샘플링 주기, 보정값 같은 상수는 파일 상단에 모은다.
+- 주석은 뻔한 Python 동작보다 하드웨어 가정이나 타이밍 선택을 설명할 때 사용한다.
+- 완성된 프로젝트 파일을 만들 때는 짧은 배포 메모를 포함한다.
+
+## 참고 문서
+
+작업에 필요한 참고 문서만 읽는다.
+
+- `references/circuit-playground-express.md`: Circuit Playground Express 기능, 제약, CircuitPython 패턴.
+- `references/project-patterns.md`: 임베디드 게임 루프, 장난감, 센서 로깅, IoT 실험, 교육용 예제 패턴.

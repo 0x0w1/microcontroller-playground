@@ -1,6 +1,9 @@
 import time
 
-from adafruit_circuitplayground import cp
+try:
+    from adafruit_circuitplayground import cp
+except ImportError:
+    from adafruit_circuitplayground.express import cpx as cp
 from tilt_ground_led.logic import select_led
 
 

@@ -5,5 +5,7 @@
 - Circuit Playground Express는 CircuitPython 우선으로 다룬다. 입문자 친화적인 Express 프로젝트에서는 `code.py`와 `adafruit_circuitplayground` API를 우선한다.
 - Circuit Playground Express에 BLE나 Wi-Fi가 있다고 가정하지 않는다. BLE가 필요하면 Circuit Playground Bluefruit를, Wi-Fi가 필요하면 네트워크 지원 보드를 권장한다.
 - 보드 코드는 작고 메모리를 의식해서 작성한다. CPython 전용 패키지, 큰 의존성, OS별 가정, 긴 blocking 루프, 무제한으로 증가하는 데이터를 피한다.
-- 가능한 경우 호스트에서 테스트할 수 있는 로직과 하드웨어 접근 코드를 분리한다.
+- 가능한 경우 호스트에서 테스트할 수 있는 순수 로직과 하드웨어 접근 코드를 분리한다.
+- 호스트 테스트와 개발 도구 실행은 `uv`를 우선 사용한다. 예: `uv sync --dev`, `uv run pytest`, `uv run ruff check .`
+- `uv` 테스트 대상은 계산, 상태 전이, 입력 해석, 출력 결정 같은 순수 로직으로 제한하고, `machine`, `board`, `digitalio`, `adafruit_circuitplayground` 같은 하드웨어 API는 얇은 어댑터로 분리해 실제 보드에서 확인한다.
 - 연결된 장치와 원하는 작업을 확인하지 않은 상태에서는 펌웨어 플래시, 마운트된 보드로 파일 복사, 시리얼 연결을 수행하지 않는다.

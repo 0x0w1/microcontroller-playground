@@ -1,0 +1,21 @@
+[project]
+name = "cpx-tilt-ground-led"
+version = "0.1.0"
+description = "Tilt game prototype for Adafruit Circuit Playground Express"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 88
+src = ["src", "board", "tests"]

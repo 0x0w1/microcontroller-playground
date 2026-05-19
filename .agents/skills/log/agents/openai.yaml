@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wiki 변경 로그"
+  short_description: "wiki 변경 이력 기록과 git 커밋"
+  default_prompt: "$log를 사용해서 최근 wiki 변경 사항을 log.md에 기록하고 커밋해줘."

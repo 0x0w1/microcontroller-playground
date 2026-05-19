@@ -1,0 +1,110 @@
+---
+name: release
+description: git과 GitHub CLI로 릴리즈 버전을 결정하고 develop에서 main으로 PR을 생성/머지한 뒤 버전 태그를 생성해 push해야 할 때 사용한다. 사용자가 release, 버전 태그, vX.Y.Z, major/minor/patch 릴리즈를 요청할 때 사용한다.
+---
+
+# 릴리즈 태그
+
+버전 태그를 생성하고 GitHub PR 흐름으로 릴리즈하는 스킬이다.
+
+## 절차
+
+### 0. gh 인증 확인
+
+`gh` CLI가 `0x0w1` 계정으로 인증되어 있는지 확인한다.
+
+```bash
+gh auth status
+```
+
+`0x0w1` 계정이 아니면 사용자에게 안내하고 중단한다.
+
+### 1. 최신 상태 확인
+
+원격 상태와 태그를 확인한다. 네트워크가 필요한 명령은 실행 환경의 승인 규칙을 따른다.
+
+```bash
+git fetch origin
+git tag --sort=-v:refname | head -5
+```
+
+마지막 릴리즈 버전을 사용자에게 보여준다.
+
+```text
+현재 최신 버전: vX.Y.Z (또는 태그 없음)
+```
+
+### 2. 라벨 확인 및 생성
+
+필요한 라벨 6개가 GitHub 리포에 존재하는지 확인하고, 없으면 생성한다.
+
+```bash
+gh label list
+```
+
+필요한 라벨:
+- `major`: 버전, 색상 `#FF0000`
+- `minor`: 버전, 색상 `#FFA500`
+- `patch`: 버전, 색상 `#0E8A16`
+- `content`: 새 문서/콘텐츠, 색상 `#1D76DB`
+- `fix`: 오류 수정, 색상 `#D93F0B`
+- `chore`: 설정/유지보수, 색상 `#EDEDED`
+
+없는 라벨은 `gh label create`로 생성한다. 위 6개 외의 라벨 삭제가 필요하면 삭제 대상 목록을 먼저 보여주고 명시적으로 확인을 받은 뒤 `gh label delete`를 사용한다.
+
+### 3. 버전 결정
+
+사용자 요청의 인자를 분석하여 버전을 결정한다.
+
+- `major`: 최신 버전에서 major 증가. 예: `v0.1.2` -> `v1.0.0`
+- `minor`: 최신 버전에서 minor 증가. 예: `v0.1.2` -> `v0.2.0`
+- `patch`: 최신 버전에서 patch 증가. 예: `v0.1.2` -> `v0.1.3`
+- `vX.Y.Z` 또는 `X.Y.Z`: 해당 버전을 그대로 사용하고 `v` 접두사를 자동 추가한다.
+- 인자 없음: patch를 자동 증가한다.
+
+최신 태그가 없으면 `v0.1.0`으로 시작한다.
+
+결정된 버전을 사용자에게 보여주고 확인을 받는다.
+
+```text
+현재 최신 버전: vX.Y.Z
+릴리즈 버전: vA.B.C
+진행할까요?
+```
+
+### 4. 버전 타입 판별
+
+현재 최신 버전과 비교하여 버전 타입을 판별한다.
+
+- major가 증가했으면 `major`
+- minor가 증가했으면 `minor`
+- patch가 증가했으면 `patch`
+
+### 5. develop -> main PR 생성 및 머지
+
+develop 브랜치의 최신 내용을 main에 반영하기 위해 PR을 생성한다.
+
+```bash
+git checkout develop
+git pull origin develop
+gh pr create --base main --head develop --title "release/vA.B.C" --body "## Release vA.B.C" --label "<version-type>"
+gh pr merge --merge
+```
+
+### 6. 로컬 동기화 및 태그 생성
+
+```bash
+git checkout main
+git pull origin main
+git tag vA.B.C
+git push origin vA.B.C
+```
+
+### 7. 완료
+
+결과를 사용자에게 보여준다.
+
+```text
+릴리즈 완료: vA.B.C
+태그 푸시 완료
+```

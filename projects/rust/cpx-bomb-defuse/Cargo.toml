@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 description = "Rust no_std firmware port of the CPX bomb defuse game"
 publish = false
+build = "build.rs"
 
 [lib]
 name = "cpx_bomb_defuse"
@@ -17,4 +18,8 @@ required-features = ["firmware"]
 [features]
 default = ["host"]
 host = []
-firmware = []
+firmware = ["dep:circuit_playground_express", "dep:panic-halt"]
+
+[dependencies]
+circuit_playground_express = { version = "0.12.1", optional = true }
+panic-halt = { version = "0.2", optional = true }

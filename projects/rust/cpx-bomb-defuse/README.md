@@ -42,7 +42,7 @@ projects/rust/cpx-bomb-defuse/
 └── tests/
 ```
 
-현재 `src/main.rs`는 CPX의 D13 빨간 LED를 200ms 간격으로 점멸하는 최소 bring-up 펌웨어다. 게임 로직과 NeoPixel 링 출력은 후속 PR에서 추가한다.
+현재 `src/main.rs`는 CPX NeoPixel 링에서 파란 LED 한 칸을 0.5초마다 이동시키는 대기 애니메이션 bring-up 펌웨어다. 게임 로직은 후속 PR에서 추가한다.
 
 ## 호스트 검증
 
@@ -52,6 +52,10 @@ cargo fmt --check
 cargo clippy --lib -- -D warnings
 cargo check --lib --target thumbv6m-none-eabi
 cargo build --release --features firmware --target thumbv6m-none-eabi --bin cpx-bomb-defuse
+rustup component add llvm-tools-preview
+python3 scripts/elf_to_uf2.py \
+  target/thumbv6m-none-eabi/release/cpx-bomb-defuse \
+  target/thumbv6m-none-eabi/release/cpx-bomb-defuse.uf2
 ```
 
 ## 검증 기준

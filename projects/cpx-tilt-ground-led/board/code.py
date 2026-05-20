@@ -1,6 +1,9 @@
 import time
 
-from adafruit_circuitplayground import cp
+try:
+    from adafruit_circuitplayground import cp
+except ImportError:
+    from adafruit_circuitplayground.express import cpx as cp
 from tilt_ground_led.logic import select_led
 
 
@@ -12,7 +15,7 @@ BRIGHTNESS = 0.12
 ACTIVE_COLOR = (0, 40, 0)
 
 # 실제 LED 번호와 책상 위 방향이 다르면 이 값들을 보정한다.
-ANGLE_OFFSET_DEGREES = 0.0
+ANGLE_OFFSET_DEGREES = 90.0
 X_SIGN = 1
 Y_SIGN = 1
 

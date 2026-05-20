@@ -11,7 +11,7 @@
 - 이번 개편에서는 Rust 프로젝트 골격까지 만들고, 최종 목표는 Rust 1차 게임 기능 구현까지 진행한다.
 - Rust 1차 구현은 WAV 재생을 제외하고 tone 또는 LED pulse 기반 피드백으로 시작한다.
 - CPX Rust 배포는 CircuitPython 파일 복사가 아니라 UF2 펌웨어 교체로 다룬다.
-- GitHub repository 이름은 `microcontroller-playground`로 변경한다.
+- GitHub repository 이름은 `microcontroller-playground`로 변경했다.
 - 전체 작업은 phase로 나누고, 각 phase 완료 시 minor 버전으로 릴리즈한다.
 - 마지막 phase에서 최상위 `report.md`를 추가하고 최종 릴리즈한다.
 

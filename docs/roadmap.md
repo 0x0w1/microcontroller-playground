@@ -15,6 +15,7 @@
 - 기존 CircuitPython 프로젝트가 `projects/python/` 아래에서 테스트된다.
 - Rust 프로젝트 시작점이 `projects/rust/` 아래에 생긴다.
 - Rust 작업 시 사용할 skill과 운영 규칙이 문서화된다.
+- GitHub repository와 최상위 README가 `microcontroller-playground` 이름을 사용한다.
 
 ## Phase 2: Rust toolchain과 CPX bring-up
 

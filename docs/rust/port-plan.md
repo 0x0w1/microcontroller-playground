@@ -360,7 +360,7 @@ projects/rust/cpx-bomb-defuse/
 
 ## 저장소 이름 변경 검토
 
-현재 이름 `micropython-playground`는 MicroPython/CircuitPython 중심에는 적합하지만, Rust 펌웨어까지 포함하면 범위가 좁게 느껴진다.
+기존 이름 `micropython-playground`는 MicroPython/CircuitPython 중심에는 적합하지만, Rust 펌웨어까지 포함하면 범위가 좁게 느껴진다.
 
 ### 후보
 
@@ -397,6 +397,8 @@ projects/rust/cpx-bomb-defuse/
 차선 추천은 `embedded-playground`다. 더 넓은 임베디드 실험까지 갈 계획이면 이 이름이 낫다.
 
 ## 저장소 이름 변경 작업 계획
+
+상태: GitHub repository 이름은 `microcontroller-playground`로 변경했다. 로컬 디렉터리 이름은 개발자 환경에 따라 다를 수 있으므로 문서에서는 절대 경로 대신 저장소 루트를 기준으로 안내한다.
 
 1. GitHub repository 이름 변경
 2. 로컬 remote URL 확인 및 필요 시 갱신

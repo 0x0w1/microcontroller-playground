@@ -131,8 +131,8 @@ Rust bring-up이 성공한 뒤 기존 Python 프로젝트를 `projects/python/` 
 이동한다면:
 
 ```text
-projects/cpx-bomb-defuse/ -> projects/python/cpx-bomb-defuse/
-projects/cpx-tilt-ground-led/ -> projects/python/cpx-tilt-ground-led/
+projects/python/cpx-bomb-defuse/ -> projects/python/cpx-bomb-defuse/
+projects/python/cpx-tilt-ground-led/ -> projects/python/cpx-tilt-ground-led/
 ```
 
 함께 바꿀 것:

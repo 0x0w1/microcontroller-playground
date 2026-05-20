@@ -6,8 +6,9 @@
 
 - 보드: Adafruit Circuit Playground Express
 - MCU: ATSAMD21G18, ARM Cortex-M0+
-- Rust target 후보: `thumbv6m-none-eabi`
+- Rust target: `thumbv6m-none-eabi`
 - 배포 방식: UF2 bootloader를 통한 `.uf2` 복사
+- Board support crate: `circuit_playground_express = "0.12.1"`
 
 ## 1차 구현 범위
 
@@ -48,6 +49,8 @@ projects/rust/cpx-bomb-defuse/
 ```bash
 cargo test --lib
 cargo fmt --check
+cargo clippy --lib -- -D warnings
+cargo check --lib --target thumbv6m-none-eabi
 ```
 
 ## 검증 기준

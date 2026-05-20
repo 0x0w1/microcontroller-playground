@@ -20,9 +20,33 @@ Circuit Playground Express만으로 실행하는 버튼 반응 게임이다. Neo
 
 - LED 링 개수는 남은 시간을 뜻한다.
 - 시간이 줄어들수록 켜진 LED 개수가 줄어든다.
-- 비프음 간격은 난이도가 올라갈수록 짧아진다.
+- `tick.wav`가 있으면 타이머 소리로 반복 재생하고, 없으면 짧은 톤을 낸다.
 - 성공하면 짧은 상승음과 초록 LED가 나온다.
-- 실패하면 낮은 경고음과 빨간 LED가 깜박인다.
+- 실패하면 `boom.wav`가 있으면 폭발음으로 재생하고, 없으면 낮은 톤과 빨간 LED가 나온다.
+
+## 사운드 파일
+
+선택 사운드 파일은 CPX 루트에 둔다.
+
+```text
+/Volumes/CIRCUITPY/
+├── code.py
+├── tick.wav
+├── boom.wav
+└── cpx_bomb_defuse/
+```
+
+- `tick.wav`: 째깍 소리. 짧을수록 게임 반응이 좋다.
+- `boom.wav`: 실패 폭발음. 0.3-0.8초 정도가 적당하다.
+
+WAV 파일은 CPX에서 재생 가능한 작은 mono PCM WAV로 준비한다. 권장 변환 예시는 아래와 같다.
+
+```bash
+ffmpeg -i input.mp3 -ac 1 -ar 16000 -sample_fmt s16 tick.wav
+ffmpeg -i input.mp3 -ac 1 -ar 16000 -sample_fmt s16 boom.wav
+```
+
+파일이 없으면 게임은 자동으로 내장 톤 fallback을 사용한다.
 
 ## 호스트 테스트
 
@@ -51,6 +75,8 @@ sync
 ```text
 /Volumes/CIRCUITPY/
 ├── code.py
+├── tick.wav          # 선택
+├── boom.wav          # 선택
 └── cpx_bomb_defuse/
     ├── __init__.py
     └── logic.py

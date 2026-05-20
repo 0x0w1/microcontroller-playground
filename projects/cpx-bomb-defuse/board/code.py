@@ -25,6 +25,8 @@ LED_COUNT = 10
 BRIGHTNESS = 0.12
 LOOP_SLEEP = 0.01
 BUTTON_SETTLE = 0.05
+TICK_FILE = "tick.wav"
+BOOM_FILE = "boom.wav"
 
 OFF = (0, 0, 0)
 IDLE_COLOR = (0, 0, 16)
@@ -35,6 +37,14 @@ SUCCESS_COLOR = (0, 50, 8)
 FAIL_COLOR = (60, 0, 0)
 
 
+def sound_file_exists(file_name):
+    try:
+        with open(file_name, "rb"):
+            return True
+    except OSError:
+        return False
+
+
 def play_tone(frequency, duration):
     if hasattr(cp, "play_tone"):
         cp.play_tone(frequency, duration)
@@ -42,6 +52,25 @@ def play_tone(frequency, duration):
         cp.start_tone(frequency)
         time.sleep(duration)
         cp.stop_tone()
+
+
+HAS_TICK_FILE = sound_file_exists(TICK_FILE)
+HAS_BOOM_FILE = sound_file_exists(BOOM_FILE)
+
+
+def play_file_or_tone(file_name, has_file, fallback_frequency, fallback_duration):
+    if has_file:
+        cp.play_file(file_name)
+    else:
+        play_tone(fallback_frequency, fallback_duration)
+
+
+def play_tick(level):
+    play_file_or_tone(TICK_FILE, HAS_TICK_FILE, 330 + (level * 18), 0.025)
+
+
+def play_boom():
+    play_file_or_tone(BOOM_FILE, HAS_BOOM_FILE, 110, 0.28)
 
 
 def clear_pixels():
@@ -97,11 +126,15 @@ def success_feedback(score):
 
 
 def fail_feedback(score):
-    for _ in range(3):
+    fill_count(LED_COUNT, FAIL_COLOR)
+    play_boom()
+    clear_pixels()
+    time.sleep(0.07)
+    for _ in range(2):
         fill_count(LED_COUNT, FAIL_COLOR)
-        play_tone(110, 0.09)
+        time.sleep(0.08)
         clear_pixels()
-        time.sleep(0.07)
+        time.sleep(0.08)
     if score > 0:
         shown = score
         if shown > LED_COUNT:
@@ -130,7 +163,7 @@ def play_round(score):
         fill_count(countdown_pixels(elapsed, duration, LED_COUNT), prompt_color(expected))
 
         if now >= next_beep:
-            play_tone(330 + (level * 18), 0.025)
+            play_tick(level)
             next_beep = now + interval
 
         actual = read_stable_action()

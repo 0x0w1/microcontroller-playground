@@ -1,11 +1,11 @@
 ---
 name: release
-description: git과 GitHub CLI로 릴리즈 버전을 결정하고 develop에서 release/vX.Y.Z 브랜치를 만든 뒤 main으로 PR을 생성/머지하고 버전 태그를 생성해 push해야 할 때 사용한다. 사용자가 release, 버전 태그, vX.Y.Z, major/minor/patch 릴리즈를 요청할 때 사용한다.
+description: git과 GitHub CLI로 릴리즈 버전을 결정하고 develop에서 release/vX.Y.Z 브랜치를 만든 뒤 main으로 PR을 생성/머지하고 버전 태그를 생성해 push한 다음 GitHub draft Release를 확인해 publish해야 할 때 사용한다. 사용자가 release, 버전 태그, vX.Y.Z, major/minor/patch 릴리즈를 요청할 때 사용한다.
 ---
 
 # 릴리즈 태그
 
-`develop`에서 `release/vX.Y.Z` 브랜치를 만들고, 이 브랜치를 `main`으로 머지하는 PR 흐름으로 릴리즈하는 스킬이다.
+`develop`에서 `release/vX.Y.Z` 브랜치를 만들고, 이 브랜치를 `main`으로 머지하는 PR 흐름으로 릴리즈하는 스킬이다. 태그 push 후 GitHub Actions의 release-drafter가 생성하는 draft Release를 확인하고 publish까지 수행한다.
 
 ## 절차
 
@@ -109,11 +109,41 @@ git tag vA.B.C
 git push origin vA.B.C
 ```
 
-### 8. 완료
+### 8. draft Release 확인 및 publish
+
+이 저장소는 `main` push 후 GitHub Actions의 release-drafter가 draft Release를 생성한다. 태그 push 직후에는 draft 문서 생성까지 시간이 걸릴 수 있으므로 최대 90초 동안 5초 간격으로 polling한다.
+
+```bash
+for i in {1..18}; do
+  if gh release view vA.B.C --json tagName,name,isDraft,body,url > /tmp/release-vA.B.C.json 2>/dev/null; then
+    break
+  fi
+  sleep 5
+done
+```
+
+draft Release가 없으면 중단하고 사용자에게 draft가 생성되지 않았다고 보고한다. draft Release가 있으면 내용을 확인한다.
+
+```bash
+gh release view vA.B.C --json tagName,name,isDraft,body,url
+```
+
+- `isDraft`가 `true`이고 `body`가 비어 있지 않으면 publish 한다.
+- `body`가 비어 있거나 예상과 다르면 publish하지 않고 사용자에게 보고한다.
+- 이미 publish된 Release라면 상태를 보고하고 추가 publish는 하지 않는다.
+
+publish 명령:
+
+```bash
+gh release edit vA.B.C --draft=false --latest
+```
+
+### 9. 완료
 
 결과를 사용자에게 보여준다.
 
 ```text
 릴리즈 완료: vA.B.C
 태그 푸시 완료
+GitHub Release publish 완료
 ```

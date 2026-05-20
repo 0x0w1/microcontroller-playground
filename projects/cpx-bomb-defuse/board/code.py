@@ -22,27 +22,19 @@ from cpx_bomb_defuse.logic import (
 
 
 LED_COUNT = 10
-BRIGHTNESS = 0.12
+BRIGHTNESS = 0.18
 LOOP_SLEEP = 0.01
 BUTTON_SETTLE = 0.05
 TICK_FILES = ("tick1.wav", "tick2.wav", "tick3.wav", "tick4.wav")
 BOOM_FILE = "boom.wav"
 
 OFF = (0, 0, 0)
-IDLE_COLOR = (0, 0, 16)
+IDLE_COLOR = (0, 0, 35)
 A_COLOR = (0, 0, 55)
 B_COLOR = (55, 22, 0)
 BOTH_COLOR = (35, 0, 55)
 SUCCESS_COLOR = (0, 50, 8)
 FAIL_COLOR = (60, 0, 0)
-
-
-def sound_file_exists(file_name):
-    try:
-        with open(file_name, "rb"):
-            return True
-    except OSError:
-        return False
 
 
 def play_tone(frequency, duration):
@@ -54,38 +46,23 @@ def play_tone(frequency, duration):
         cp.stop_tone()
 
 
-HAS_BOOM_FILE = sound_file_exists(BOOM_FILE)
+def random_index(length):
+    return int(random.random() * length) % length
 
 
-def available_tick_files():
-    files = []
-    for file_name in TICK_FILES:
-        if sound_file_exists(file_name):
-            files.append(file_name)
-    return tuple(files)
-
-
-AVAILABLE_TICK_FILES = available_tick_files()
-
-
-def play_file_or_tone(file_name, has_file, fallback_frequency, fallback_duration):
-    if has_file:
+def play_file_or_tone(file_name, fallback_frequency, fallback_duration):
+    try:
         cp.play_file(file_name)
-    else:
+    except (OSError, ValueError):
         play_tone(fallback_frequency, fallback_duration)
 
 
 def play_tick(level):
-    if AVAILABLE_TICK_FILES:
-        cp.play_file(
-            AVAILABLE_TICK_FILES[random.randrange(0, len(AVAILABLE_TICK_FILES))]
-        )
-    else:
-        play_tone(330 + (level * 18), 0.025)
+    play_file_or_tone(TICK_FILES[random_index(len(TICK_FILES))], 330 + (level * 18), 0.025)
 
 
 def play_boom():
-    play_file_or_tone(BOOM_FILE, HAS_BOOM_FILE, 110, 0.28)
+    play_file_or_tone(BOOM_FILE, 110, 0.28)
 
 
 def clear_pixels():
@@ -160,7 +137,7 @@ def fail_feedback(score):
 
 
 def choose_action():
-    return action_from_random(random.randrange(0, 256))
+    return action_from_random(random_index(256))
 
 
 def play_round(score):

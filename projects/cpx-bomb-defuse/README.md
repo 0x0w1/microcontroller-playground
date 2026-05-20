@@ -105,7 +105,7 @@ sync
 `board/code.py` 상단에서 밝기와 타이밍을 조정할 수 있다.
 
 ```python
-BRIGHTNESS = 0.12
+BRIGHTNESS = 0.18
 BUTTON_SETTLE = 0.05
 ```
 

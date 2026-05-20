@@ -9,6 +9,7 @@ except ImportError:
 from cpx_bomb_defuse.logic import (
     ACTION_A,
     ACTION_B,
+    ACTION_BOTH,
     ACTION_NONE,
     action_from_random,
     beep_interval,
@@ -24,7 +25,7 @@ from cpx_bomb_defuse.logic import (
 LED_COUNT = 10
 BRIGHTNESS = 0.18
 LOOP_SLEEP = 0.01
-BUTTON_SETTLE = 0.05
+COMBO_WINDOW = 0.03
 IDLE_STEP_INTERVAL = 0.5
 TICK_FILES = ("tick1.wav", "tick2.wav", "tick3.wav", "tick4.wav")
 BOOM_FILE = "boom.wav"
@@ -110,12 +111,17 @@ def wait_for_release():
         time.sleep(LOOP_SLEEP)
 
 
-def read_stable_action():
+def read_action():
     action = button_action(cp.button_a, cp.button_b)
-    if action == ACTION_NONE:
-        return ACTION_NONE
-    time.sleep(BUTTON_SETTLE)
-    return button_action(cp.button_a, cp.button_b)
+    if action in (ACTION_NONE, ACTION_BOTH):
+        return action
+
+    deadline = time.monotonic() + COMBO_WINDOW
+    while time.monotonic() < deadline:
+        if cp.button_a and cp.button_b:
+            return button_action(True, True)
+        time.sleep(LOOP_SLEEP)
+    return action
 
 
 def success_feedback(score):
@@ -162,17 +168,17 @@ def play_round(score):
         elapsed = now - start
         fill_count(countdown_pixels(elapsed, duration, LED_COUNT), prompt_color(expected))
 
-        if now >= next_beep:
-            play_tick(level)
-            next_beep = now + interval
-
-        actual = read_stable_action()
+        actual = read_action()
         if actual != ACTION_NONE:
             wait_for_release()
             return is_correct_input(expected, actual)
 
         if should_timeout(now, deadline):
             return False
+
+        if now >= next_beep:
+            play_tick(level)
+            next_beep = time.monotonic() + interval
 
         time.sleep(LOOP_SLEEP)
 

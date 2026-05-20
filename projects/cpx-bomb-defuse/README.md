@@ -112,8 +112,8 @@ sync
 
 ```python
 BRIGHTNESS = 0.18
-BUTTON_SETTLE = 0.05
+COMBO_WINDOW = 0.03
 IDLE_STEP_INTERVAL = 0.5
 ```
 
-동시 입력이 너무 어렵게 느껴지면 `BUTTON_SETTLE`을 조금 늘린다.
+동시 입력이 너무 어렵게 느껴지면 `COMBO_WINDOW`를 조금 늘린다.

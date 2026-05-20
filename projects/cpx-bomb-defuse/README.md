@@ -20,7 +20,7 @@ Circuit Playground Express만으로 실행하는 버튼 반응 게임이다. Neo
 
 - LED 링 개수는 남은 시간을 뜻한다.
 - 시간이 줄어들수록 켜진 LED 개수가 줄어든다.
-- `tick.wav`가 있으면 타이머 소리로 반복 재생하고, 없으면 짧은 톤을 낸다.
+- `tick1.wav`부터 `tick4.wav`가 있으면 타이머 소리로 랜덤 반복 재생하고, 없으면 짧은 톤을 낸다.
 - 성공하면 짧은 상승음과 초록 LED가 나온다.
 - 실패하면 `boom.wav`가 있으면 폭발음으로 재생하고, 없으면 낮은 톤과 빨간 LED가 나온다.
 
@@ -31,22 +31,36 @@ Circuit Playground Express만으로 실행하는 버튼 반응 게임이다. Neo
 ```text
 /Volumes/CIRCUITPY/
 ├── code.py
-├── tick.wav
+├── tick1.wav
+├── tick2.wav
+├── tick3.wav
+├── tick4.wav
 ├── boom.wav
 └── cpx_bomb_defuse/
 ```
 
-- `tick.wav`: 째깍 소리. 짧을수록 게임 반응이 좋다.
-- `boom.wav`: 실패 폭발음. 0.3-0.8초 정도가 적당하다.
+- `tick1.wav`-`tick4.wav`: 째깍 소리. 코드가 매번 랜덤으로 하나를 골라 재생한다.
+- `boom.wav`: 실패 폭발음. 현재 프로젝트 자산은 `dynamite_with_sensor.wav`를 CPX용 WAV로 변환한 파일이다.
 
 WAV 파일은 CPX에서 재생 가능한 작은 mono PCM WAV로 준비한다. 권장 변환 예시는 아래와 같다.
 
 ```bash
-ffmpeg -i input.mp3 -ac 1 -ar 16000 -sample_fmt s16 tick.wav
+ffmpeg -i input.mp3 -ac 1 -ar 16000 -sample_fmt s16 tick1.wav
 ffmpeg -i input.mp3 -ac 1 -ar 16000 -sample_fmt s16 boom.wav
 ```
 
 파일이 없으면 게임은 자동으로 내장 톤 fallback을 사용한다.
+
+이 저장소에는 CPX용으로 변환한 WAV 파일이 `assets/`에 포함되어 있다.
+
+```text
+projects/cpx-bomb-defuse/assets/
+├── boom.wav
+├── tick1.wav
+├── tick2.wav
+├── tick3.wav
+└── tick4.wav
+```
 
 ## 호스트 테스트
 
@@ -67,6 +81,7 @@ macOS에서 CPX가 `/Volumes/CIRCUITPY`로 마운트되어 있을 때 저장소 
 cp projects/cpx-bomb-defuse/board/code.py /Volumes/CIRCUITPY/code.py
 rm -rf /Volumes/CIRCUITPY/cpx_bomb_defuse
 cp -R projects/cpx-bomb-defuse/src/cpx_bomb_defuse /Volumes/CIRCUITPY/cpx_bomb_defuse
+cp projects/cpx-bomb-defuse/assets/*.wav /Volumes/CIRCUITPY/
 sync
 ```
 
@@ -75,8 +90,11 @@ sync
 ```text
 /Volumes/CIRCUITPY/
 ├── code.py
-├── tick.wav          # 선택
-├── boom.wav          # 선택
+├── tick1.wav
+├── tick2.wav
+├── tick3.wav
+├── tick4.wav
+├── boom.wav
 └── cpx_bomb_defuse/
     ├── __init__.py
     └── logic.py

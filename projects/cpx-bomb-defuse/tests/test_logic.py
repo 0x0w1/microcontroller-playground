@@ -6,6 +6,7 @@ from cpx_bomb_defuse.logic import (
     action_from_random,
     beep_interval,
     button_action,
+    countdown_step_duration,
     countdown_pixels,
     is_correct_input,
     level_for_score,
@@ -42,8 +43,12 @@ def test_level_increases_every_five_successes():
 
 
 def test_difficulty_has_lower_bounds():
-    assert step_duration(1) == 2.6
-    assert step_duration(30) == 1.0
+    assert countdown_step_duration(1) == 5.0
+    assert countdown_step_duration(5) == 4.0
+    assert countdown_step_duration(19) == 0.5
+    assert countdown_step_duration(30) == 0.5
+    assert step_duration(1) == 50.0
+    assert step_duration(19) == 5.0
     assert beep_interval(1) == 1.0
     assert round(beep_interval(5), 2) == 0.6
     assert round(beep_interval(9), 2) == 0.2

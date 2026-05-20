@@ -6,8 +6,9 @@
 
 - 보드: Adafruit Circuit Playground Express
 - MCU: ATSAMD21G18, ARM Cortex-M0+
-- Rust target 후보: `thumbv6m-none-eabi`
+- Rust target: `thumbv6m-none-eabi`
 - 배포 방식: UF2 bootloader를 통한 `.uf2` 복사
+- Board support crate: `circuit_playground_express = "0.12.1"`
 
 ## 1차 구현 범위
 
@@ -41,13 +42,20 @@ projects/rust/cpx-bomb-defuse/
 └── tests/
 ```
 
-현재 `src/main.rs`의 firmware entry point는 Phase 2에서 HAL 선택 후 구현한다. Phase 1에서는 호스트 테스트 가능한 라이브러리 골격만 검증한다.
+현재 `src/main.rs`는 CPX NeoPixel 링에서 파란 LED 한 칸을 0.5초마다 이동시키는 대기 애니메이션 bring-up 펌웨어다. 게임 로직은 후속 PR에서 추가한다.
 
 ## 호스트 검증
 
 ```bash
 cargo test --lib
 cargo fmt --check
+cargo clippy --lib -- -D warnings
+cargo check --lib --target thumbv6m-none-eabi
+cargo build --release --features firmware --target thumbv6m-none-eabi --bin cpx-bomb-defuse
+rustup component add llvm-tools-preview
+python3 scripts/elf_to_uf2.py \
+  target/thumbv6m-none-eabi/release/cpx-bomb-defuse \
+  target/thumbv6m-none-eabi/release/cpx-bomb-defuse.uf2
 ```
 
 ## 검증 기준

@@ -1,10 +1,10 @@
-# CPX 폭탄 해체 게임 Rust 포팅 계획
+# 저장소 Rust 확장 및 CPX 폭탄 해체 게임 포팅 계획
 
 ## 목적
 
-현재 `cpx-bomb-defuse`는 CircuitPython으로 구현되어 있다. 이 계획은 같은 게임을 Adafruit Circuit Playground Express(CPX)에 Rust 기반 컴파일 펌웨어로 올리는 것을 목표로 한다.
+현재 저장소는 MicroPython/CircuitPython 중심의 보드 실험 저장소다. 이 계획은 저장소 범위를 Rust 기반 컴파일 펌웨어까지 확장하고, 첫 사례로 `cpx-bomb-defuse` 게임을 Adafruit Circuit Playground Express(CPX)에 Rust 펌웨어로 포팅하는 것을 목표로 한다.
 
-Rust 포팅은 `CIRCUITPY/code.py`를 바꾸는 작업이 아니라, CPX에 올라가는 펌웨어 자체를 교체하는 작업이다.
+Rust 포팅은 `CIRCUITPY/code.py`를 바꾸는 작업이 아니라, CPX에 올라가는 펌웨어 자체를 교체하는 작업이다. 따라서 이 문서는 특정 게임만의 구현 계획이 아니라 저장소의 장기 구조를 바꿀 수 있는 전환 계획이다.
 
 ```text
 CircuitPython 방식:
@@ -20,6 +20,150 @@ Rust 코드 -> ARM Cortex-M0+ 펌웨어 -> UF2 -> CPLAYBOOT에 복사
 - MCU: ATSAMD21G18, ARM Cortex-M0+
 - 런타임: `no_std` Rust bare-metal 펌웨어
 - 배포 방식: UF2 bootloader를 통한 `.uf2` 복사
+
+## 저장소 범위 변경
+
+이 계획을 실행하면 저장소는 더 이상 MicroPython/CircuitPython 전용 저장소가 아니다. 저장소는 같은 보드 실험을 여러 런타임으로 구현하고 비교하는 구조로 확장된다.
+
+예상 범위:
+
+- MicroPython 프로젝트
+- CircuitPython 프로젝트
+- Rust bare-metal 펌웨어 프로젝트
+- 추후 Arduino C++ 또는 MakeCode 실험
+
+핵심 원칙:
+
+- 보드 실험 단위는 유지한다.
+- 런타임별 배포 방식 차이를 명확히 문서화한다.
+- 같은 게임을 여러 런타임으로 구현할 수 있도록 프로젝트 경계를 분리한다.
+- 기존 Python 프로젝트는 유지하고, Rust 포팅은 별도 프로젝트로 추가한다.
+
+## 디렉터리 구조 개편안
+
+현재 구조:
+
+```text
+projects/
+├── cpx-bomb-defuse/
+└── cpx-tilt-ground-led/
+```
+
+단기 개편안:
+
+```text
+projects/
+├── python/
+│   ├── cpx-bomb-defuse/
+│   └── cpx-tilt-ground-led/
+└── rust/
+    └── cpx-bomb-defuse/
+```
+
+장점:
+
+- 기존 `projects/` 아래 실험 성격을 유지한다.
+- Python과 Rust 프로젝트를 명확히 분리한다.
+- 같은 게임 이름을 런타임별로 재사용할 수 있다.
+
+단점:
+
+- 기존 경로가 바뀌므로 README, 배포 명령, PR 기록에서 경로 변경이 발생한다.
+- 한 번에 이동하면 diff가 커진다.
+
+대안 구조:
+
+```text
+projects/
+├── cpx-bomb-defuse/
+│   ├── circuitpython/
+│   └── rust/
+└── cpx-tilt-ground-led/
+    └── circuitpython/
+```
+
+장점:
+
+- 같은 게임의 여러 구현을 한 폴더 안에서 비교하기 쉽다.
+- 게임 중심으로 문서를 구성하기 좋다.
+
+단점:
+
+- 런타임별 도구 설정이 섞이기 쉽다.
+- `Cargo.toml`, `pyproject.toml`, `uv.lock` 같은 파일 배치 규칙이 복잡해질 수 있다.
+
+추천 구조:
+
+```text
+projects/
+├── python/
+└── rust/
+```
+
+이유:
+
+- 현재 저장소는 여러 작은 보드 프로젝트를 다루는 monorepo 성격이다.
+- 런타임마다 빌드/테스트/배포 방식이 크게 다르다.
+- CI나 skill 규칙을 런타임별로 나누기 쉽다.
+- 추후 Arduino C++가 들어와도 `projects/arduino/`로 확장하기 쉽다.
+
+이 구조는 초기 권장안이다. Rust bring-up 과정에서 보드별 공통 crate, 공통 HAL 래퍼, 여러 런타임 간 공유 로직이 필요해지면 구조를 다시 조정할 수 있다.
+
+## 점진적 마이그레이션 계획
+
+한 번에 전체 구조를 바꾸지 않고 단계적으로 진행한다.
+
+### 1단계: 새 Rust 프로젝트만 분리
+
+- 기존 Python 프로젝트 경로는 유지한다.
+- 새 Rust 프로젝트만 `projects/rust/cpx-bomb-defuse/`에 만든다.
+- 문서에서 Python 구현은 기존 경로, Rust 구현은 새 경로로 안내한다.
+
+완료 기준:
+
+- 기존 Python 배포 명령이 깨지지 않는다.
+- Rust bring-up 작업을 별도 경로에서 시작할 수 있다.
+
+### 2단계: Python 프로젝트 이동 여부 결정
+
+Rust bring-up이 성공한 뒤 기존 Python 프로젝트를 `projects/python/` 아래로 옮길지 결정한다.
+
+이동한다면:
+
+```text
+projects/cpx-bomb-defuse/ -> projects/python/cpx-bomb-defuse/
+projects/cpx-tilt-ground-led/ -> projects/python/cpx-tilt-ground-led/
+```
+
+함께 바꿀 것:
+
+- README 링크
+- 배포 명령
+- 테스트 명령
+- skill 문서의 프로젝트 구조 설명
+- 릴리즈 노트에서 경로 변경 명시
+
+### 3단계: 공통 문서 정리
+
+- 저장소 최상단 README를 런타임 중립적으로 수정한다.
+- Python/CircuitPython 가이드는 `docs/python.md` 또는 기존 문서로 유지한다.
+- Rust 가이드는 `docs/rust.md`로 분리한다.
+- 보드별 공통 정보는 `docs/boards/`로 이동을 검토한다.
+
+### 4단계: CI와 도구 분리
+
+- Python 프로젝트: `uv run pytest`, `uv run ruff check .`
+- Rust 프로젝트: `cargo test`, `cargo build --release`, UF2 생성 확인
+- 각 런타임별 검증 명령을 README에 명확히 적는다.
+
+## 현재 경로 유지 시 임시 규칙
+
+구조 변경 전까지는 다음 규칙을 따른다.
+
+- 기존 Python 프로젝트는 `projects/<project-name>/`에 둔다.
+- 새 Rust 프로젝트는 `projects/rust/<project-name>/`에 둔다.
+- 새 계획/전략 문서는 저장소 최상단에 둔다.
+- 게임별 세부 계획은 각 프로젝트 폴더에 둔다.
 
 ## 왜 Rust로 옮기는가
 
@@ -106,7 +250,7 @@ WAV 없이 다음 기능만 Rust로 구현한다.
 예상 구조:
 
 ```text
-projects/cpx-bomb-defuse-rust/
+projects/rust/cpx-bomb-defuse/
 ├── README.md
 ├── Cargo.toml
 ├── rust-toolchain.toml

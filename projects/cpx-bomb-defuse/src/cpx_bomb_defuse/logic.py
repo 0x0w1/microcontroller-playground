@@ -28,11 +28,15 @@ def level_for_score(score):
     return 1 + (score // 5)
 
 
-def step_duration(level):
-    duration = 2.6 - ((level - 1) * 0.18)
-    if duration < 1.0:
-        return 1.0
+def countdown_step_duration(level):
+    duration = 5.0 - ((level - 1) * 0.25)
+    if duration < 0.5:
+        return 0.5
     return duration
+
+
+def step_duration(level, total_pixels=10):
+    return countdown_step_duration(level) * total_pixels
 
 
 def beep_interval(level):

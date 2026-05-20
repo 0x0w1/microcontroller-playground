@@ -25,7 +25,7 @@ LED_COUNT = 10
 BRIGHTNESS = 0.12
 LOOP_SLEEP = 0.01
 BUTTON_SETTLE = 0.05
-TICK_FILE = "tick.wav"
+TICK_FILES = ("tick1.wav", "tick2.wav", "tick3.wav", "tick4.wav")
 BOOM_FILE = "boom.wav"
 
 OFF = (0, 0, 0)
@@ -54,8 +54,18 @@ def play_tone(frequency, duration):
         cp.stop_tone()
 
 
-HAS_TICK_FILE = sound_file_exists(TICK_FILE)
 HAS_BOOM_FILE = sound_file_exists(BOOM_FILE)
+
+
+def available_tick_files():
+    files = []
+    for file_name in TICK_FILES:
+        if sound_file_exists(file_name):
+            files.append(file_name)
+    return tuple(files)
+
+
+AVAILABLE_TICK_FILES = available_tick_files()
 
 
 def play_file_or_tone(file_name, has_file, fallback_frequency, fallback_duration):
@@ -66,7 +76,12 @@ def play_file_or_tone(file_name, has_file, fallback_frequency, fallback_duration
 
 
 def play_tick(level):
-    play_file_or_tone(TICK_FILE, HAS_TICK_FILE, 330 + (level * 18), 0.025)
+    if AVAILABLE_TICK_FILES:
+        cp.play_file(
+            AVAILABLE_TICK_FILES[random.randrange(0, len(AVAILABLE_TICK_FILES))]
+        )
+    else:
+        play_tone(330 + (level * 18), 0.025)
 
 
 def play_boom():

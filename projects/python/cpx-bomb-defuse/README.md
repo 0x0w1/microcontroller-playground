@@ -60,7 +60,7 @@ ffmpeg -i input.mp3 -ac 1 -ar 16000 -sample_fmt s16 boom.wav
 이 저장소에는 CPX용으로 변환한 WAV 파일이 `assets/`에 포함되어 있다.
 
 ```text
-projects/cpx-bomb-defuse/assets/
+projects/python/cpx-bomb-defuse/assets/
 ├── boom.wav
 ├── tick1.wav
 ├── tick2.wav
@@ -71,7 +71,7 @@ projects/cpx-bomb-defuse/assets/
 ## 호스트 테스트
 
 ```bash
-cd projects/cpx-bomb-defuse
+cd projects/python/cpx-bomb-defuse
 uv sync --dev
 uv run pytest
 uv run ruff check .
@@ -84,10 +84,10 @@ uv run ruff check .
 macOS에서 CPX가 `/Volumes/CIRCUITPY`로 마운트되어 있을 때 저장소 루트에서 실행한다.
 
 ```bash
-cp projects/cpx-bomb-defuse/board/code.py /Volumes/CIRCUITPY/code.py
+cp projects/python/cpx-bomb-defuse/board/code.py /Volumes/CIRCUITPY/code.py
 rm -rf /Volumes/CIRCUITPY/cpx_bomb_defuse
-cp -R projects/cpx-bomb-defuse/src/cpx_bomb_defuse /Volumes/CIRCUITPY/cpx_bomb_defuse
-cp projects/cpx-bomb-defuse/assets/*.wav /Volumes/CIRCUITPY/
+cp -R projects/python/cpx-bomb-defuse/src/cpx_bomb_defuse /Volumes/CIRCUITPY/cpx_bomb_defuse
+cp projects/python/cpx-bomb-defuse/assets/*.wav /Volumes/CIRCUITPY/
 sync
 ```
 

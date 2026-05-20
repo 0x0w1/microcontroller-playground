@@ -1,0 +1,20 @@
+[package]
+name = "cpx-bomb-defuse-rust"
+version = "0.1.0"
+edition = "2021"
+description = "Rust no_std firmware port of the CPX bomb defuse game"
+publish = false
+
+[lib]
+name = "cpx_bomb_defuse"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cpx-bomb-defuse"
+path = "src/main.rs"
+required-features = ["firmware"]
+
+[features]
+default = ["host"]
+host = []
+firmware = []

@@ -36,7 +36,7 @@ def step_duration(level):
 
 
 def beep_interval(level):
-    interval = 0.45 - ((level - 1) * 0.025)
+    interval = 1.0 - ((level - 1) * 0.10)
     if interval < 0.16:
         return 0.16
     return interval

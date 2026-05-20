@@ -44,8 +44,10 @@ def test_level_increases_every_five_successes():
 def test_difficulty_has_lower_bounds():
     assert step_duration(1) == 2.6
     assert step_duration(30) == 1.0
-    assert beep_interval(1) == 0.45
-    assert beep_interval(30) == 0.16
+    assert beep_interval(1) == 1.0
+    assert round(beep_interval(5), 2) == 0.6
+    assert round(beep_interval(9), 2) == 0.2
+    assert beep_interval(10) == 0.16
 
 
 def test_countdown_pixels_decrease_with_elapsed_time():

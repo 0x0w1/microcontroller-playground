@@ -33,6 +33,10 @@ cargo fmt --check
 cargo clippy --lib -- -D warnings
 cargo check --lib --target thumbv6m-none-eabi
 cargo build --release --features firmware --target thumbv6m-none-eabi --bin cpx-bomb-defuse
+rustup component add llvm-tools-preview
+python3 scripts/elf_to_uf2.py \
+  target/thumbv6m-none-eabi/release/cpx-bomb-defuse \
+  target/thumbv6m-none-eabi/release/cpx-bomb-defuse.uf2
 ```
 
-UF2 생성은 NeoPixel bring-up PR에서 추가로 검증한다.
+UF2 파일은 `target/thumbv6m-none-eabi/release/cpx-bomb-defuse.uf2`에 생성된다. 실제 보드 복사는 연결된 CPX와 배포 의도를 확인한 뒤 진행한다.

@@ -32,6 +32,7 @@ cargo test --lib
 cargo fmt --check
 cargo clippy --lib -- -D warnings
 cargo check --lib --target thumbv6m-none-eabi
+cargo build --release --features firmware --target thumbv6m-none-eabi --bin cpx-bomb-defuse
 ```
 
-firmware binary와 UF2 생성은 Phase 2 bring-up PR에서 entry point를 구현한 뒤 검증한다.
+UF2 생성은 NeoPixel bring-up PR에서 추가로 검증한다.

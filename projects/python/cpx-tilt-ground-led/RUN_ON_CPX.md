@@ -44,7 +44,7 @@ ls /Volumes/CIRCUITPY
 4. 저장소 루트에서 아래 명령으로 파일을 복사한다.
 
 ```bash
-cd /Users/0x0w1/Documents/Personals/micropython-playground
+cd <repository-root>
 cp projects/python/cpx-tilt-ground-led/board/code.py /Volumes/CIRCUITPY/code.py
 rm -rf /Volumes/CIRCUITPY/tilt_ground_led
 cp -R projects/python/cpx-tilt-ground-led/src/tilt_ground_led /Volumes/CIRCUITPY/tilt_ground_led

@@ -25,6 +25,7 @@ LED_COUNT = 10
 BRIGHTNESS = 0.18
 LOOP_SLEEP = 0.01
 BUTTON_SETTLE = 0.05
+IDLE_STEP_INTERVAL = 0.5
 TICK_FILES = ("tick1.wav", "tick2.wav", "tick3.wav", "tick4.wav")
 BOOM_FILE = "boom.wav"
 
@@ -85,15 +86,22 @@ def prompt_color(action):
     return BOTH_COLOR
 
 
-def show_idle():
+def show_idle(index):
     cp.pixels.fill(OFF)
-    cp.pixels[0] = IDLE_COLOR
-    cp.pixels[5] = IDLE_COLOR
+    cp.pixels[index] = IDLE_COLOR
     cp.pixels.show()
 
 
 def wait_for_any_press():
+    idle_index = 0
+    show_idle(idle_index)
+    last_step = time.monotonic()
     while not (cp.button_a or cp.button_b):
+        now = time.monotonic()
+        if now - last_step >= IDLE_STEP_INTERVAL:
+            idle_index = (idle_index + 1) % LED_COUNT
+            show_idle(idle_index)
+            last_step = now
         time.sleep(LOOP_SLEEP)
 
 
@@ -176,7 +184,6 @@ clear_pixels()
 score = 0
 
 while True:
-    show_idle()
     wait_for_any_press()
     wait_for_release()
     play_tone(440, 0.08)

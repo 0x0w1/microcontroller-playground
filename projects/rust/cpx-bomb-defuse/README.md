@@ -42,7 +42,7 @@ projects/rust/cpx-bomb-defuse/
 └── tests/
 ```
 
-현재 `src/main.rs`는 CPX NeoPixel 링에서 파란 LED 한 칸을 0.5초마다 이동시키는 대기 애니메이션 bring-up 펌웨어다. 게임 로직은 후속 PR에서 추가한다.
+현재 `src/main.rs`는 CPX NeoPixel 링과 A/B 버튼으로 폭탄 해체 게임의 1차 상태 루프를 실행한다. 대기 상태에서는 파란 LED 한 칸이 이동하고, 라운드 중에는 기대 입력 색상으로 남은 카운트다운 LED를 표시한다. WAV/tone은 아직 사용하지 않고 tick, 성공, 실패 피드백은 LED pulse로 표시한다.
 
 ## 호스트 검증
 

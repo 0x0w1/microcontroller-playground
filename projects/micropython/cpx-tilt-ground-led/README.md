@@ -10,7 +10,7 @@ Adafruit Circuit Playground Express를 눕힌 상태에서 기울이면, 땅과 
 ## 구조
 
 ```text
-projects/python/cpx-tilt-ground-led/
+projects/micropython/cpx-tilt-ground-led/
 ├── board/
 │   └── code.py
 ├── src/
@@ -36,7 +36,7 @@ projects/python/cpx-tilt-ground-led/
 ## 명령
 
 ```bash
-cd projects/python/cpx-tilt-ground-led
+cd projects/micropython/cpx-tilt-ground-led
 uv sync --dev
 uv run pytest
 uv run ruff check .

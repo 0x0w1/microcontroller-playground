@@ -8,8 +8,8 @@
 - Adafruit Circuit Playground Express
 - 데이터 전송이 가능한 USB 케이블
 - CircuitPython이 설치된 CPX
-- 이 저장소의 `projects/python/cpx-tilt-ground-led/board/code.py` 파일
-- 이 저장소의 `projects/python/cpx-tilt-ground-led/src/tilt_ground_led/` 폴더
+- 이 저장소의 `projects/micropython/cpx-tilt-ground-led/board/code.py` 파일
+- 이 저장소의 `projects/micropython/cpx-tilt-ground-led/src/tilt_ground_led/` 폴더
 
 ## 중요한 전제
 
@@ -23,7 +23,7 @@
 macOS 터미널에서 저장소 루트로 이동한 뒤 실행한다.
 
 ```bash
-cd projects/python/cpx-tilt-ground-led
+cd projects/micropython/cpx-tilt-ground-led
 uv sync --dev
 uv run pytest
 uv run ruff check .
@@ -45,9 +45,9 @@ ls /Volumes/CIRCUITPY
 
 ```bash
 cd <repository-root>
-cp projects/python/cpx-tilt-ground-led/board/code.py /Volumes/CIRCUITPY/code.py
+cp projects/micropython/cpx-tilt-ground-led/board/code.py /Volumes/CIRCUITPY/code.py
 rm -rf /Volumes/CIRCUITPY/tilt_ground_led
-cp -R projects/python/cpx-tilt-ground-led/src/tilt_ground_led /Volumes/CIRCUITPY/tilt_ground_led
+cp -R projects/micropython/cpx-tilt-ground-led/src/tilt_ground_led /Volumes/CIRCUITPY/tilt_ground_led
 sync
 ```
 

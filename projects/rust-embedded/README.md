@@ -1,6 +1,6 @@
 # Rust 프로젝트
 
-Rust bare-metal 펌웨어 프로젝트를 둔다. 새 프로젝트는 기본적으로 `projects/rust/<project-name>/` 구조를 사용한다.
+Rust bare-metal 펌웨어 프로젝트를 둔다. 새 프로젝트는 기본적으로 `projects/rust-embedded/<project-name>/` 구조를 사용한다.
 
 ## 현재 프로젝트
 

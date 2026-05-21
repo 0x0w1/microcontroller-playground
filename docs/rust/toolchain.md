@@ -27,7 +27,7 @@ rustup component add rustfmt clippy
 호스트 검증:
 
 ```bash
-cd projects/rust/cpx-bomb-defuse
+cd projects/rust-embedded/cpx-bomb-defuse
 cargo test --lib
 cargo fmt --check
 cargo clippy --lib -- -D warnings

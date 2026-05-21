@@ -6,14 +6,14 @@
 
 목표 버전: `v0.5.0`
 
-- PR 1: `projects/python`, `projects/rust`, `docs/` 구조 개편
+- PR 1: `projects/micropython`, `projects/rust-embedded`, `docs/` 구조 개편
 - PR 2: 저장소 전용 `$rust-embedded` skill 추가
 - PR 3: GitHub repository 이름을 `microcontroller-playground`로 변경하고 문서 이름 정리
 
 완료 기준:
 
-- 기존 CircuitPython 프로젝트가 `projects/python/` 아래에서 테스트된다.
-- Rust 프로젝트 시작점이 `projects/rust/` 아래에 생긴다.
+- 기존 CircuitPython 프로젝트가 `projects/micropython/` 아래에서 테스트된다.
+- Rust 프로젝트 시작점이 `projects/rust-embedded/` 아래에 생긴다.
 - Rust 작업 시 사용할 skill과 운영 규칙이 문서화된다.
 - GitHub repository와 최상위 README가 `microcontroller-playground` 이름을 사용한다.
 

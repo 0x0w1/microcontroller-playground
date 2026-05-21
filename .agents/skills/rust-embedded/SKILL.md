@@ -1,6 +1,6 @@
 ---
 name: rust-embedded
-description: 이 저장소에서 Rust 임베디드 프로젝트를 설계, 구현, 수정, 리뷰, 문서화할 때 사용한다. 특히 projects/rust 아래 no_std 펌웨어, Cargo crate, 호스트 테스트 가능한 게임 로직, 보드 HAL 어댑터, UF2 빌드/배포, Circuit Playground Express Rust 포팅, 펌웨어 복구 절차를 다룰 때 사용한다.
+description: 이 저장소에서 Rust 임베디드 프로젝트를 설계, 구현, 수정, 리뷰, 문서화할 때 사용한다. 특히 projects/rust-embedded 아래 no_std 펌웨어, Cargo crate, 호스트 테스트 가능한 게임 로직, 보드 HAL 어댑터, UF2 빌드/배포, Circuit Playground Express Rust 포팅, 펌웨어 복구 절차를 다룰 때 사용한다.
 ---
 
 # Rust Embedded
@@ -9,7 +9,7 @@ description: 이 저장소에서 Rust 임베디드 프로젝트를 설계, 구�
 
 1. 대상 보드, MCU, Rust target, 배포 방식, 복구 절차를 먼저 확인한다.
 2. 작업은 `develop`에서 `feature/...`, `fix/...`, `chore/...` 브랜치를 만들어 수행하고, 커밋 메시지는 브랜치 종류에 맞춘다.
-3. 새 Rust 프로젝트는 기본적으로 `projects/rust/<project-name>/` 아래에 둔다.
+3. 새 Rust 프로젝트는 기본적으로 `projects/rust-embedded/<project-name>/` 아래에 둔다.
 4. 호스트 테스트 가능한 순수 로직과 보드 HAL 접근 코드를 분리한다.
 5. 펌웨어 crate는 보드 메모리를 의식해 `no_std`, 작은 상태 머신, 명시적인 타이밍, allocation 없는 구조를 우선한다.
 6. 배포는 사용자가 연결 보드와 의도를 확인한 뒤에만 수행한다. UF2 복사, bootloader 진입, 시리얼 연결은 모두 실제 장치 작업으로 취급한다.
@@ -20,7 +20,7 @@ description: 이 저장소에서 Rust 임베디드 프로젝트를 설계, 구�
 저장소에 더 강한 관례가 없으면 새 Rust 펌웨어 프로젝트는 이 구조를 사용한다.
 
 ```text
-projects/rust/<project-name>/
+projects/rust-embedded/<project-name>/
 ├── README.md
 ├── Cargo.toml
 ├── rust-toolchain.toml

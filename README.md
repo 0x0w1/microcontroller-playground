@@ -12,7 +12,7 @@ projects/
 
 ## 규칙
 
-이 저장소의 작업 규칙은 [AGENTS.md](./AGENTS.md)를 기준으로 한다.
+이 저장소의 Codex 작업 규칙은 [AGENTS.md](./AGENTS.md)를 기준으로 한다. Claude Code 작업 규칙은 [CLAUDE.md](./CLAUDE.md)를 기준으로 한다.
 
 - 문서와 사용자-facing 설명은 기본적으로 한국어로 작성한다.
 - 개발 작업은 `develop`에서 시작하고, `feature/...`, `fix/...`, `chore/...` 브랜치로 나눠 진행한다.
@@ -23,7 +23,7 @@ projects/
 
 ## 스킬
 
-에이전트 작업 지침은 `.agents/skills/` 아래에 둔다. 주요 스킬은 다음과 같다.
+에이전트 작업 지침은 Codex용 `.agents/skills/`와 Claude Code용 `.claude/skills/` 아래에 둔다. 주요 스킬은 다음과 같다.
 
 - `$micropython`: MicroPython/CircuitPython 프로젝트, Circuit Playground Express 예제, `code.py` 배포, 센서/LED/사운드 같은 보드 상호작용 작업에 사용한다.
 - `$rust-embedded`: Rust `no_std` 펌웨어, Cargo 프로젝트, CPX Rust 포팅, UF2 빌드/배포/복구 절차에 사용한다.

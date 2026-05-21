@@ -37,10 +37,10 @@ sync
 예를 들어 폭탄 해체 게임을 복원하려면 저장소 루트에서 실행한다.
 
 ```bash
-cp projects/python/cpx-bomb-defuse/board/code.py /Volumes/CIRCUITPY/code.py
+cp projects/micropython/cpx-bomb-defuse/board/code.py /Volumes/CIRCUITPY/code.py
 rm -rf /Volumes/CIRCUITPY/cpx_bomb_defuse
-cp -R projects/python/cpx-bomb-defuse/src/cpx_bomb_defuse /Volumes/CIRCUITPY/cpx_bomb_defuse
-cp projects/python/cpx-bomb-defuse/assets/*.wav /Volumes/CIRCUITPY/
+cp -R projects/micropython/cpx-bomb-defuse/src/cpx_bomb_defuse /Volumes/CIRCUITPY/cpx_bomb_defuse
+cp projects/micropython/cpx-bomb-defuse/assets/*.wav /Volumes/CIRCUITPY/
 sync
 ```
 

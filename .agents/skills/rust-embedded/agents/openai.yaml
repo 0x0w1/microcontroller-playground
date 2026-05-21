@@ -1,4 +1,4 @@
 interface:
   display_name: "Rust Embedded"
-  short_description: "Rust no_std 펌웨어 개발, 테스트, 배포 워크플로"
-  default_prompt: "Rust 임베디드 프로젝트를 설계하거나 수정할 때 개발, 테스트, UF2 배포 절차를 적용해 주세요."
+  short_description: "Rust no_std 펌웨어 개발, 테스트, 플래시 워크플로"
+  default_prompt: "Rust 임베디드 프로젝트를 설계하거나 수정할 때 개발, 테스트, UF2 펌웨어 플래시 절차를 적용해 주세요."

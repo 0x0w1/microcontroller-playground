@@ -7,7 +7,7 @@ description: 이 저장소에서 MicroPython 또는 CircuitPython 프로젝트�
 
 ## 기본 워크플로
 
-1. 코드를 작성하기 전에 대상 보드, 런타임, 주변 장치, 배포 방식을 식별한다.
+1. 코드를 작성하기 전에 대상 보드, 런타임, 주변 장치, 보드 설치 방식을 식별한다.
 2. 개발 작업은 `develop`에서 `feature/...`, `fix/...`, `chore/...` 브랜치를 만들어 수행하고, 완료 후 GitHub PR을 통해 `develop`에 merge/sync 한다.
 3. 작업 브랜치 커밋 메시지는 브랜치 종류에 맞춰 자동 작성한다. `feature/...`는 `feat: `, `fix/...`는 `fix: `, `chore/...`는 `chore: `로 시작한다.
 4. 사용자가 다른 런타임을 명시하지 않으면 Circuit Playground Express는 CircuitPython 우선 보드로 다룬다.
@@ -16,7 +16,7 @@ description: 이 저장소에서 MicroPython 또는 CircuitPython 프로젝트�
 7. 가능한 경우 순수 로직과 하드웨어 접근을 분리해 게임 규칙, 센서 변환, 데이터 포맷팅을 호스트에서 리뷰하거나 `uv`로 테스트할 수 있게 한다.
 8. 대상 보드가 명확히 지원하지 않는 한 CPython 전용 패키지, OS 가정, 스레드, 큰 메모리 할당, 동적 import, 과한 추상화를 피한다.
 9. 호스트 테스트와 개발 도구 실행은 `uv`를 우선 사용한다. `uv`는 보드 런타임을 대체하지 않으며, 순수 로직 검증과 린트/포맷/타입 체크 같은 개발 작업에 사용한다.
-10. 계획, 가이드, 배포 메모, 사용법 같은 문서 산출물은 사용자가 다른 형식을 명시하지 않는 한 반드시 `.md` 파일로 만든다.
+10. 계획, 가이드, 보드 설치 메모, 사용법 같은 문서 산출물은 사용자가 다른 형식을 명시하지 않는 한 반드시 `.md` 파일로 만든다.
 11. 사용자가 연결된 장치와 원하는 작업을 확인하지 않은 상태에서는 펌웨어 플래시, 마운트된 보드로 파일 복사, 시리얼 연결을 수행하지 않는다.
 
 ## 런타임 선택
@@ -42,11 +42,20 @@ projects/micropython/<project-name>/
 
 CircuitPython에서는 `code.py`를 우선한다. MicroPython에서는 `main.py`를 우선하고, `boot.py`는 메인 프로그램보다 먼저 실행되어야 하는 부팅 단계 설정이 정말 필요할 때만 사용한다.
 
-## CPX CircuitPython 배포
+## 보드 설치 방식 판별
 
-Circuit Playground Express의 Python 계열 배포는 `CIRCUITPY` 드라이브에 파일을 복사하는 방식이다. Rust 펌웨어처럼 `CPLAYBOOT`에 UF2를 복사하지 않는다.
+사용자가 "보드 설치", "보드 반영", "CPX에 올려줘", "장치에서 실행"처럼 장치 반영 의도를 말하면 먼저 대상 프로젝트를 판별한다.
 
-1. 사용자가 연결된 CPX와 CircuitPython 파일 배포 의도를 확인하기 전에는 `/Volumes/CIRCUITPY`에 쓰지 않는다.
+- 대상이 `projects/micropython/` 아래이면 CircuitPython 파일 복사로 처리한다.
+- `code.py`, `main.py`, `src/<package>/`, `lib/`, WAV 에셋을 지정하면 CircuitPython 파일 복사로 처리한다.
+- 프로젝트 이름이 `projects/micropython/`과 `projects/rust-embedded/` 양쪽에 있거나 대상이 불명확하면, 장치에 쓰기 전에 기술스택이나 경로를 확인한다.
+- 기술스택이 판별되어도 연결된 보드와 실제 설치 의도를 확인하기 전에는 `CIRCUITPY`, `CPLAYBOOT`, 시리얼 장치에 접근하지 않는다.
+
+## CPX CircuitPython 파일 복사
+
+Circuit Playground Express의 Python 계열 보드 설치는 `CIRCUITPY` 드라이브에 파일을 복사하는 방식이다. Rust 펌웨어처럼 `CPLAYBOOT`에 UF2를 복사하지 않는다.
+
+1. 사용자가 연결된 CPX와 CircuitPython 파일 설치 의도를 확인하기 전에는 `/Volumes/CIRCUITPY`에 쓰지 않는다.
 2. 보드가 CircuitPython 모드로 마운트되어 `CIRCUITPY` 드라이브가 보이는지 확인한다. macOS 기본 경로는 `/Volumes/CIRCUITPY`다.
 3. 프로젝트의 `board/code.py`를 `CIRCUITPY/code.py`로 복사한다.
 4. 프로젝트 패키지 폴더는 `CIRCUITPY` 루트에 복사한다. 예: `src/<package>/` -> `CIRCUITPY/<package>/`.
@@ -54,7 +63,7 @@ Circuit Playground Express의 Python 계열 배포는 `CIRCUITPY` 드라이브�
 6. 복사 뒤 `sync`를 실행하고, CPX가 `code.py`를 자동 재실행하는지 확인한다.
 7. 보드 확인 전에는 `uv` 테스트와 파일 복사 여부만 검증했다고 명확히 말한다.
 
-Rust 펌웨어가 올라가 있어 `CIRCUITPY`가 보이지 않으면 CircuitPython UF2로 복구한 뒤 Python 파일을 배포해야 한다.
+Rust 펌웨어가 올라가 있어 `CIRCUITPY`가 보이지 않으면 CircuitPython UF2로 복구한 뒤 Python 파일을 설치해야 한다.
 
 ## `uv` 기반 호스트 테스트
 
@@ -81,7 +90,7 @@ uv run ruff check .
 - 유용한 경우 NeoPixel 상태 색상이나 시리얼 메시지처럼 실패 상태를 보드에서 확인할 수 있게 만든다.
 - 핀, 타이밍, 임계값, 색상, 샘플링 주기, 보정값 같은 상수는 파일 상단에 모은다.
 - 주석은 뻔한 Python 동작보다 하드웨어 가정이나 타이밍 선택을 설명할 때 사용한다.
-- 완성된 프로젝트 파일을 만들 때는 짧은 배포 메모를 포함한다.
+- 완성된 프로젝트 파일을 만들 때는 짧은 보드 설치 메모를 포함한다.
 
 ## 참고 문서
 

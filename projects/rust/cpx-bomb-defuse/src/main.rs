@@ -6,6 +6,7 @@ use cpx_bomb_defuse::game::{
     beep_interval_ms, button_action, countdown_pixels, is_correct_input, round_duration_ms, Action,
     GameMode, GameState, TOTAL_PIXELS,
 };
+use cpx_bomb_defuse::sound::{pulse_on, FEEDBACK_PULSE_MS, TICK_PULSE_MS};
 
 use bsp::ehal::digital::InputPin;
 use bsp::entry;
@@ -30,6 +31,11 @@ const RED: RGB8 = RGB8 { r: 32, g: 0, b: 0 };
 const BLUE: RGB8 = RGB8 { r: 0, g: 0, b: 24 };
 const ORANGE: RGB8 = RGB8 { r: 28, g: 10, b: 0 };
 const PURPLE: RGB8 = RGB8 { r: 16, g: 0, b: 22 };
+const TICK: RGB8 = RGB8 {
+    r: 16,
+    g: 16,
+    b: 16,
+};
 const LOOP_MS: u32 = 20;
 const FEEDBACK_MS: u32 = 800;
 
@@ -60,6 +66,7 @@ fn main() -> ! {
     let mut feedback_ms = 0u32;
     let mut ignore_buttons_until_released = false;
     let mut tick_elapsed_ms = 0u32;
+    let mut tick_pulse_ms = 0u32;
 
     loop {
         let actual = button_action(
@@ -98,23 +105,39 @@ fn main() -> ! {
                 } else {
                     let duration_ms = round_duration_ms(state.level, TOTAL_PIXELS);
                     let count = countdown_pixels(elapsed_ms, duration_ms, TOTAL_PIXELS);
-                    show_round(&mut neopixel, expected, count);
+                    show_round(&mut neopixel, expected, count, tick_pulse_ms > 0);
                     elapsed_ms += LOOP_MS;
                     tick_elapsed_ms += LOOP_MS;
+                    tick_pulse_ms = tick_pulse_ms.saturating_sub(LOOP_MS);
                     if tick_elapsed_ms >= beep_interval_ms(state.level) {
                         tick_elapsed_ms = 0;
+                        tick_pulse_ms = TICK_PULSE_MS;
                     }
                 }
             }
             GameMode::Success => {
-                show_solid(&mut neopixel, GREEN);
+                show_solid(
+                    &mut neopixel,
+                    if pulse_on(feedback_ms, FEEDBACK_PULSE_MS) {
+                        GREEN
+                    } else {
+                        OFF
+                    },
+                );
                 feedback_ms += LOOP_MS;
                 if feedback_ms >= FEEDBACK_MS {
                     state = GameState::with_score(state.score);
                 }
             }
             GameMode::Failure => {
-                show_solid(&mut neopixel, RED);
+                show_solid(
+                    &mut neopixel,
+                    if pulse_on(feedback_ms, FEEDBACK_PULSE_MS) {
+                        RED
+                    } else {
+                        OFF
+                    },
+                );
                 feedback_ms += LOOP_MS;
                 if feedback_ms >= FEEDBACK_MS {
                     state = GameState::new();
@@ -135,7 +158,7 @@ where
     neopixel.write(pixels.iter().cloned()).ok();
 }
 
-fn show_round<W>(neopixel: &mut W, expected: Action, count: u8)
+fn show_round<W>(neopixel: &mut W, expected: Action, count: u8, tick_pulse: bool)
 where
     W: SmartLedsWrite<Color = RGB8>,
 {
@@ -146,6 +169,9 @@ where
     while index < limit && index < LED_COUNT {
         pixels[index] = color;
         index += 1;
+    }
+    if tick_pulse {
+        pixels[LED_COUNT - 1] = TICK;
     }
     neopixel.write(pixels.iter().cloned()).ok();
 }

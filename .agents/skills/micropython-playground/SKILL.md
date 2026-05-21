@@ -42,6 +42,20 @@ projects/python/<project-name>/
 
 CircuitPython에서는 `code.py`를 우선한다. MicroPython에서는 `main.py`를 우선하고, `boot.py`는 메인 프로그램보다 먼저 실행되어야 하는 부팅 단계 설정이 정말 필요할 때만 사용한다.
 
+## CPX CircuitPython 배포
+
+Circuit Playground Express의 Python 계열 배포는 `CIRCUITPY` 드라이브에 파일을 복사하는 방식이다. Rust 펌웨어처럼 `CPLAYBOOT`에 UF2를 복사하지 않는다.
+
+1. 사용자가 연결된 CPX와 CircuitPython 파일 배포 의도를 확인하기 전에는 `/Volumes/CIRCUITPY`에 쓰지 않는다.
+2. 보드가 CircuitPython 모드로 마운트되어 `CIRCUITPY` 드라이브가 보이는지 확인한다. macOS 기본 경로는 `/Volumes/CIRCUITPY`다.
+3. 프로젝트의 `board/code.py`를 `CIRCUITPY/code.py`로 복사한다.
+4. 프로젝트 패키지 폴더는 `CIRCUITPY` 루트에 복사한다. 예: `src/<package>/` -> `CIRCUITPY/<package>/`.
+5. WAV, 이미지, 설정 파일 같은 에셋이 있으면 README의 파일 구조에 맞춰 `CIRCUITPY` 루트나 지정 폴더에 복사한다.
+6. 복사 뒤 `sync`를 실행하고, CPX가 `code.py`를 자동 재실행하는지 확인한다.
+7. 보드 확인 전에는 `uv` 테스트와 파일 복사 여부만 검증했다고 명확히 말한다.
+
+Rust 펌웨어가 올라가 있어 `CIRCUITPY`가 보이지 않으면 CircuitPython UF2로 복구한 뒤 Python 파일을 배포해야 한다.
+
 ## `uv` 기반 호스트 테스트
 
 - 저장소 또는 프로젝트 루트에 `pyproject.toml`이 있으면 `uv sync --dev`로 개발 의존성을 맞춘다.

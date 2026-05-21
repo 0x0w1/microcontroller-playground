@@ -17,7 +17,7 @@
 ## 프로젝트 구조
 
 ```text
-projects/python/cpx-tilt-ground-led/
+projects/micropython/cpx-tilt-ground-led/
 ├── pyproject.toml
 ├── README.md
 ├── PLAN.md

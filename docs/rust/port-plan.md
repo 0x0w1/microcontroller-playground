@@ -53,10 +53,10 @@ projects/
 
 ```text
 projects/
-├── python/
+├── micropython/
 │   ├── cpx-bomb-defuse/
 │   └── cpx-tilt-ground-led/
-└── rust/
+└── rust-embedded/
     └── cpx-bomb-defuse/
 ```
 
@@ -77,7 +77,7 @@ projects/
 projects/
 ├── cpx-bomb-defuse/
 │   ├── circuitpython/
-│   └── rust/
+│   └── rust-embedded/
 └── cpx-tilt-ground-led/
     └── circuitpython/
 ```
@@ -96,8 +96,8 @@ projects/
 
 ```text
 projects/
-├── python/
-└── rust/
+├── micropython/
+└── rust-embedded/
 ```
 
 이유:
@@ -116,7 +116,7 @@ projects/
 ### 1단계: 새 Rust 프로젝트만 분리
 
 - 기존 Python 프로젝트 경로는 유지한다.
-- 새 Rust 프로젝트만 `projects/rust/cpx-bomb-defuse/`에 만든다.
+- 새 Rust 프로젝트만 `projects/rust-embedded/cpx-bomb-defuse/`에 만든다.
 - 문서에서 Python 구현은 기존 경로, Rust 구현은 새 경로로 안내한다.
 
 완료 기준:
@@ -126,13 +126,13 @@ projects/
 
 ### 2단계: Python 프로젝트 이동 여부 결정
 
-Rust bring-up이 성공한 뒤 기존 Python 프로젝트를 `projects/python/` 아래로 옮길지 결정한다.
+Rust bring-up이 성공한 뒤 기존 Python 프로젝트를 `projects/micropython/` 아래로 옮길지 결정한다.
 
 이동한다면:
 
 ```text
-projects/python/cpx-bomb-defuse/ -> projects/python/cpx-bomb-defuse/
-projects/python/cpx-tilt-ground-led/ -> projects/python/cpx-tilt-ground-led/
+projects/micropython/cpx-bomb-defuse/ -> projects/micropython/cpx-bomb-defuse/
+projects/micropython/cpx-tilt-ground-led/ -> projects/micropython/cpx-tilt-ground-led/
 ```
 
 함께 바꿀 것:
@@ -161,7 +161,7 @@ projects/python/cpx-tilt-ground-led/ -> projects/python/cpx-tilt-ground-led/
 구조 변경 전까지는 다음 규칙을 따른다.
 
 - 기존 Python 프로젝트는 `projects/<project-name>/`에 둔다.
-- 새 Rust 프로젝트는 `projects/rust/<project-name>/`에 둔다.
+- 새 Rust 프로젝트는 `projects/rust-embedded/<project-name>/`에 둔다.
 - 새 계획/전략 문서는 저장소 최상단에 둔다.
 - 게임별 세부 계획은 각 프로젝트 폴더에 둔다.
 
@@ -250,7 +250,7 @@ WAV 없이 다음 기능만 Rust로 구현한다.
 예상 구조:
 
 ```text
-projects/rust/cpx-bomb-defuse/
+projects/rust-embedded/cpx-bomb-defuse/
 ├── README.md
 ├── Cargo.toml
 ├── rust-toolchain.toml
@@ -360,7 +360,7 @@ projects/rust/cpx-bomb-defuse/
 
 ## 저장소 이름 변경 검토
 
-기존 이름 `micropython-playground`는 MicroPython/CircuitPython 중심에는 적합하지만, Rust 펌웨어까지 포함하면 범위가 좁게 느껴진다.
+기존 이름 `micropython`은 MicroPython/CircuitPython 중심에는 적합하지만, Rust 펌웨어까지 포함하면 범위가 좁게 느껴진다.
 
 ### 후보
 
@@ -403,7 +403,7 @@ projects/rust/cpx-bomb-defuse/
 1. GitHub repository 이름 변경
 2. 로컬 remote URL 확인 및 필요 시 갱신
 3. README 제목과 설명 변경
-4. AGENTS.md와 skill 설명에서 `micropython-playground` 표현 정리
+4. AGENTS.md와 skill 설명에서 `micropython` 표현 정리
 5. 워크플로와 문서 링크 확인
 6. 기존 릴리즈/태그는 유지
 7. 변경 사항을 `chore:` 커밋으로 반영

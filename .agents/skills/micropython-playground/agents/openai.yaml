@@ -1,4 +1,0 @@
-interface:
-  display_name: "MicroPython 플레이그라운드"
-  short_description: "MicroPython 보드 프로젝트 개발"
-  default_prompt: "$micropython-playground를 사용해서 Circuit Playground Express 프로젝트를 설계하고 구현해줘."

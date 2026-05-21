@@ -4,6 +4,7 @@
 
 - [개편 결정사항](./decisions.md)
 - [Rust toolchain](./toolchain.md)
+- [Rust UF2 배포 절차](./deploy.md)
 - [CPX 폭탄 해체 게임 Rust 포팅 계획](./port-plan.md)
 
 Rust 프로젝트는 `projects/rust/` 아래에 둔다. 실제 보드 배포는 UF2 펌웨어를 `CPLAYBOOT`에 복사하는 방식이며, CircuitPython 프로젝트처럼 `CIRCUITPY/code.py`를 교체하는 방식이 아니다.

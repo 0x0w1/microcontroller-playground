@@ -38,6 +38,7 @@ projects/
 - [Adafruit Circuit Playground 모델 비교](./docs/boards/circuit-playground.md)
 - [Rust 개편 결정사항](./docs/rust/decisions.md)
 - [저장소 Rust 확장 및 CPX 폭탄 해체 게임 포팅 계획](./docs/rust/port-plan.md)
+- [Rust 포팅 및 저장소 개편 보고서](./report.md)
 
 ## 프로젝트
 

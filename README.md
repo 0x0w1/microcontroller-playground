@@ -6,8 +6,8 @@
 
 ```text
 projects/
-├── python/   # MicroPython/CircuitPython 계열 프로젝트
-└── rust/     # Rust bare-metal 펌웨어 프로젝트
+├── micropython/      # MicroPython/CircuitPython 계열 프로젝트
+└── rust-embedded/    # Rust bare-metal 펌웨어 프로젝트
 ```
 
 ## 문서
@@ -19,6 +19,6 @@ projects/
 
 ## 프로젝트
 
-- [CircuitPython CPX 폭탄 해체 게임](./projects/python/cpx-bomb-defuse/README.md)
-- [CircuitPython CPX Tilt Ground LED](./projects/python/cpx-tilt-ground-led/README.md)
-- [Rust CPX 폭탄 해체 게임 포팅](./projects/rust/cpx-bomb-defuse/README.md)
+- [CircuitPython CPX 폭탄 해체 게임](./projects/micropython/cpx-bomb-defuse/README.md)
+- [CircuitPython CPX Tilt Ground LED](./projects/micropython/cpx-tilt-ground-led/README.md)
+- [Rust CPX 폭탄 해체 게임 포팅](./projects/rust-embedded/cpx-bomb-defuse/README.md)

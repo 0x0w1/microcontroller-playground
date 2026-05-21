@@ -1,6 +1,6 @@
 # Rust CPX 폭탄 해체 게임
 
-`projects/python/cpx-bomb-defuse/`의 CircuitPython 게임을 Adafruit Circuit Playground Express용 Rust `no_std` 펌웨어로 포팅하는 프로젝트다.
+`projects/micropython/cpx-bomb-defuse/`의 CircuitPython 게임을 Adafruit Circuit Playground Express용 Rust `no_std` 펌웨어로 포팅하는 프로젝트다.
 
 ## 대상
 
@@ -29,7 +29,7 @@
 ## 현재 구조
 
 ```text
-projects/rust/cpx-bomb-defuse/
+projects/rust-embedded/cpx-bomb-defuse/
 ├── Cargo.toml
 ├── rust-toolchain.toml
 ├── memory.x

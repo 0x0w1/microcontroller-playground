@@ -12,7 +12,7 @@
 ## 빌드
 
 ```bash
-cd projects/rust/cpx-bomb-defuse
+cd projects/rust-embedded/cpx-bomb-defuse
 rustup target add thumbv6m-none-eabi
 rustup component add rustfmt clippy llvm-tools-preview
 cargo test --lib
@@ -27,7 +27,7 @@ python3 scripts/elf_to_uf2.py \
 산출물:
 
 ```text
-projects/rust/cpx-bomb-defuse/target/thumbv6m-none-eabi/release/cpx-bomb-defuse.uf2
+projects/rust-embedded/cpx-bomb-defuse/target/thumbv6m-none-eabi/release/cpx-bomb-defuse.uf2
 ```
 
 ## CPX를 CPLAYBOOT로 전환
@@ -45,7 +45,7 @@ ls /Volumes/CPLAYBOOT
 아래 명령은 실제 펌웨어를 교체한다. 보드와 배포 의도를 확인한 뒤 실행한다.
 
 ```bash
-cp projects/rust/cpx-bomb-defuse/target/thumbv6m-none-eabi/release/cpx-bomb-defuse.uf2 /Volumes/CPLAYBOOT/
+cp projects/rust-embedded/cpx-bomb-defuse/target/thumbv6m-none-eabi/release/cpx-bomb-defuse.uf2 /Volumes/CPLAYBOOT/
 sync
 ```
 

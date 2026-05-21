@@ -59,6 +59,8 @@ cargo build --release
 
 ## 배포 단계
 
+Rust CPX 배포는 `CIRCUITPY/code.py` 파일 복사가 아니라 보드 펌웨어를 UF2로 교체하는 작업이다.
+
 1. 현재 보드가 CircuitPython 모드인지, bootloader `CPLAYBOOT` 모드인지 확인한다.
 2. 기존 `CIRCUITPY` 내용 백업과 CircuitPython 복구 UF2 위치를 먼저 문서화한다.
 3. `.uf2` 산출물이 생성됐는지 확인한다.

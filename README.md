@@ -19,14 +19,15 @@ projects/
 - 작업 후에는 GitHub PR을 통해 `develop`에 merge/sync 한다.
 - 커밋 메시지는 브랜치 종류에 맞춰 `feat: `, `fix: `, `chore: ` 접두사를 사용한다.
 - 릴리즈는 `develop`에서 `release/vX.Y.Z` 브랜치를 만들고 `main`으로 PR을 병합한 뒤 태그를 생성한다.
+- 보드 설치/반영은 실제 장치에 코드를 올려 실행하는 작업이며, 프로젝트 경로에 따라 CircuitPython 파일 복사 또는 Rust UF2 펌웨어 플래시로 구분한다.
 - 연결된 장치와 작업 의도를 확인하기 전에는 펌웨어 플래시, 마운트된 보드 파일 복사, 시리얼 연결을 수행하지 않는다.
 
 ## 스킬
 
 에이전트 작업 지침은 Codex용 `.agents/skills/`와 Claude Code용 `.claude/skills/` 아래에 둔다. 주요 스킬은 다음과 같다.
 
-- `$micropython`: MicroPython/CircuitPython 프로젝트, Circuit Playground Express 예제, `code.py` 배포, 센서/LED/사운드 같은 보드 상호작용 작업에 사용한다.
-- `$rust-embedded`: Rust `no_std` 펌웨어, Cargo 프로젝트, CPX Rust 포팅, UF2 빌드/배포/복구 절차에 사용한다.
+- `$micropython`: MicroPython/CircuitPython 프로젝트, Circuit Playground Express 예제, `code.py` 파일 복사, 센서/LED/사운드 같은 보드 상호작용 작업에 사용한다.
+- `$rust-embedded`: Rust `no_std` 펌웨어, Cargo 프로젝트, CPX Rust 포팅, UF2 빌드/펌웨어 플래시/복구 절차에 사용한다.
 - `$sync`: `raw/` 데이터에서 `wiki/` 문서를 생성 또는 갱신할 때 사용한다.
 - `$log`: wiki 변경 이력을 `log.md`에 기록할 때 사용한다.
 - `$release`: 버전 결정, release 브랜치, main PR, 태그, GitHub Release publish 절차에 사용한다.

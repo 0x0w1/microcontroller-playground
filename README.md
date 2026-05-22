@@ -13,6 +13,7 @@ projects/
 ## 규칙
 
 이 저장소의 Codex 작업 규칙은 [AGENTS.md](./AGENTS.md)를 기준으로 한다. Claude Code 작업 규칙은 [CLAUDE.md](./CLAUDE.md)를 기준으로 한다.
+프로젝트 로컬 Codex 실행 설정과 `--add-dir` 기반 보드 작업 방식은 [.codex/README.md](./.codex/README.md)를 기준으로 한다.
 
 - 문서와 사용자-facing 설명은 기본적으로 한국어로 작성한다.
 - 개발 작업은 `develop`에서 시작하고, `feature/...`, `fix/...`, `chore/...` 브랜치로 나눠 진행한다.
@@ -35,6 +36,7 @@ projects/
 ## 문서
 
 - [MicroPython 소개와 일반 Python 비교](./docs/python.md)
+- [프로젝트 로컬 Codex 설정](./.codex/README.md)
 - [Adafruit Circuit Playground 모델 비교](./docs/boards/circuit-playground.md)
 - [Rust 개편 결정사항](./docs/rust/decisions.md)
 - [저장소 Rust 확장 및 CPX 폭탄 해체 게임 포팅 계획](./docs/rust/port-plan.md)

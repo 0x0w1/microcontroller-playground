@@ -23,6 +23,34 @@ projects/
 - 보드 설치/반영은 실제 장치에 코드를 올려 실행하는 작업이며, 프로젝트 경로에 따라 CircuitPython 파일 복사 또는 Rust UF2 펌웨어 플래시로 구분한다.
 - 연결된 장치와 작업 의도를 확인하기 전에는 펌웨어 플래시, 마운트된 보드 파일 복사, 시리얼 연결을 수행하지 않는다.
 
+## Codex 실행 추천 구조
+
+이 저장소는 프로젝트 로컬 [.codex/config.toml](./.codex/config.toml)에 기본 approval과 sandbox 정책을 둔다. 신뢰된 프로젝트에서는 저장소 루트에서 `codex`를 실행하면 이 설정이 자동 적용되므로, 평소에는 전역 `~/.codex` 로그인 상태를 그대로 쓰는 다음 명령을 권장한다.
+
+```bash
+codex -- --full-auto
+```
+
+저장소 밖에서 이 프로젝트를 열 때는 작업 루트를 명시한다.
+
+```bash
+codex --cd /Users/houston/Documents/Personals/microcontroller-playground -- --full-auto
+```
+
+CircuitPython 보드 작업처럼 `/Volumes/CIRCUITPY` 쓰기가 필요할 때만 `--add-dir`를 명시한다.
+
+```bash
+codex --add-dir /Volumes/CIRCUITPY -- --full-auto
+```
+
+또는 보드 마운트 확인을 포함한 헬퍼 스크립트를 사용한다.
+
+```bash
+./.codex/run-with-circuitpy.sh -- --full-auto
+```
+
+`CODEX_HOME="$PWD/.codex"` 방식은 기본 사용법으로 권장하지 않는다. 인증과 캐시가 프로젝트 `.codex/` 아래로 분리되어 첫 실행 로그인과 별도 상태 관리가 생긴다. `--dangerously-bypass-approvals-and-sandbox`는 저장소 가드레일을 우회하므로 사용하지 않는다.
+
 ## 스킬
 
 에이전트 작업 지침은 Codex용 `.agents/skills/`와 Claude Code용 `.claude/skills/` 아래에 둔다. 주요 스킬은 다음과 같다.

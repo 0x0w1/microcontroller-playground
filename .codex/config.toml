@@ -1,5 +1,5 @@
 # 프로젝트 로컬 Codex CLI 설정.
-# ./.codex/run.sh로 실행하면 CODEX_HOME이 이 디렉터리를 가리킨다.
+# 신뢰된 프로젝트에서는 저장소 루트에서 codex를 실행할 때 자동으로 적용된다.
 
 approval_policy = "on-request"
 sandbox_mode = "workspace-write"
@@ -7,7 +7,7 @@ approvals_reviewer = "user"
 
 [sandbox_workspace_write]
 # 기본 writable root에는 보드 마운트를 넣지 않는다.
-# CircuitPython 마운트가 필요할 때만 ./.codex/run-with-circuitpy.sh를 사용한다.
+# CircuitPython 마운트가 필요할 때만 codex --add-dir /Volumes/CIRCUITPY를 사용한다.
 writable_roots = []
 network_access = false
 

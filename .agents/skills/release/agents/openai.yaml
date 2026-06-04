@@ -1,4 +1,4 @@
 interface:
   display_name: "릴리즈 태그"
-  short_description: "release 브랜치 PR 생성과 버전 태그"
-  default_prompt: "$release를 사용해서 patch 릴리즈를 만들고 태그를 푸시해줘."
+  short_description: "release PR, 버전 라벨, 태그, Release publish"
+  default_prompt: "$release를 사용해서 patch 릴리즈 PR을 만들고 main 머지, 태그, GitHub Release publish까지 진행해줘."

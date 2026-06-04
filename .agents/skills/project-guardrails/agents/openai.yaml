@@ -1,0 +1,4 @@
+interface:
+  display_name: "프로젝트 가드레일"
+  short_description: "저장소 경계와 외부 쓰기 허가 규칙"
+  default_prompt: "$project-guardrails를 사용해서 이 작업이 저장소 경계 안에서 안전한지 확인해줘."
